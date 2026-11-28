@@ -87,28 +87,10 @@ function getTimeRemaining(target = WEDDING_DATE_TARGET) {
 }
 
 export function InvitationPage({ isRevealed, onReplayEnvelope }) {
-  const [activeEventId, setActiveEventId] = useState('muhurtham');
-  const [activeTargetDate, setActiveTargetDate] = useState(WEDDING_DATE_TARGET);
   const [countdown, setCountdown] = useState(() => getTimeRemaining(WEDDING_DATE_TARGET));
   const [openCalendarId, setOpenCalendarId] = useState(null);
   const [parallaxOffset, setParallaxOffset] = useState(0);
   const [addressCopied, setAddressCopied] = useState(false);
-
-  // When activeEventId changes, smoothly update the tracked date target
-  const handleSelectEvent = (event, shouldScroll = false) => {
-    setActiveEventId(event.id);
-    setActiveTargetDate(event.targetTimestamp);
-    setCountdown(getTimeRemaining(event.targetTimestamp));
-
-    if (shouldScroll) {
-      const cardEl = document.getElementById(`event-card-${event.id}`);
-      if (cardEl) {
-        cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }
-  };
-
-  const activeEvent = EVENTS.find((e) => e.id === activeEventId) || EVENTS[1];
 
   // RSVP state
   const [fullName, setFullName] = useState('');
@@ -148,13 +130,13 @@ export function InvitationPage({ isRevealed, onReplayEnvelope }) {
     }
   };
 
-  // Live countdown ticker tracking whichever event is active
+  // Live countdown ticker to wedding date
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setCountdown(getTimeRemaining(activeTargetDate));
+      setCountdown(getTimeRemaining(WEDDING_DATE_TARGET));
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [activeTargetDate]);
+  }, []);
 
   // Scroll-reveal IntersectionObserver
   useEffect(() => {
@@ -261,13 +243,7 @@ export function InvitationPage({ isRevealed, onReplayEnvelope }) {
             <span className="date-city-sub">Taj West End &bull; Bengaluru</span>
           </div>
 
-          {/* Live Minimalist Countdown Timer - Dynamically tracks active event */}
-          <div className="countdown-tracker-header reveal is-visible reveal-delay-4">
-            <span className="tracking-event-label">
-              Tracking: <strong>{activeEvent.title}</strong> &bull; {activeEvent.dateLabel.split(',')[1]?.trim()}
-            </span>
-          </div>
-
+          {/* Live Minimalist Countdown Timer */}
           <div
             className="countdown-grid reveal is-visible reveal-delay-4"
             aria-label="Countdown to the wedding"
@@ -342,7 +318,7 @@ export function InvitationPage({ isRevealed, onReplayEnvelope }) {
         </div>
       </section>
 
-      {/* 3. Wedding Celebrations (Events Timeline) */}
+      {/* 3. Wedding Celebrations (Itinerary) */}
       <section className="events-section container-wide" id="celebrations" aria-labelledby="events-title">
         <div className="section-header reveal">
           <p className="eyebrow">Wedding Celebrations</p>
@@ -352,74 +328,17 @@ export function InvitationPage({ isRevealed, onReplayEnvelope }) {
           <p className="body-copy" style={{ marginTop: '0.8rem' }}>
             Join us across two sunlit days of music, sacred rituals, and celebratory feasts.
           </p>
-
-          {/* Interactive Timeline Bar */}
-          <div className="interactive-timeline-container" role="tablist" aria-label="Celebration events timeline">
-            <div className="timeline-gold-track">
-              <div
-                className="timeline-gold-progress"
-                style={{
-                  width:
-                    activeEventId === 'mehendi'
-                      ? '0%'
-                      : activeEventId === 'muhurtham'
-                      ? '50%'
-                      : '100%',
-                }}
-              />
-            </div>
-            <div className="timeline-nodes-wrap">
-              {EVENTS.map((ev, idx) => {
-                const isSelected = ev.id === activeEventId;
-                const rem = getTimeRemaining(ev.targetTimestamp);
-                return (
-                  <button
-                    key={ev.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => handleSelectEvent(ev, true)}
-                    className={`timeline-step-btn ${isSelected ? 'is-active' : ''}`}
-                  >
-                    <div className="timeline-node-dot">
-                      <span className="timeline-node-inner" />
-                    </div>
-                    <span className="timeline-step-day">Step 0{idx + 1}</span>
-                    <strong className="timeline-step-title">{ev.title}</strong>
-                    <span className="timeline-step-date">
-                      {ev.dateLabel.split(',')[1]?.trim() || ev.dateLabel}
-                    </span>
-                    <span className="timeline-step-countdown-pill">
-                      {rem.days > 0 ? `${rem.days}d ${rem.hours}h left` : `${rem.hours}h ${rem.minutes}m left`}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </div>
 
         <div className="events-grid">
           {EVENTS.map((ev, index) => {
             const isCalOpen = openCalendarId === ev.id;
-            const isCurrentActive = ev.id === activeEventId;
-            const cardRem = getTimeRemaining(ev.targetTimestamp);
             return (
               <article
                 key={ev.id}
                 id={`event-card-${ev.id}`}
-                className={`event-arch-card reveal reveal-delay-${index + 1} ${
-                  isCurrentActive ? 'event-card-selected' : ''
-                }`}
-                onClick={() => handleSelectEvent(ev, false)}
+                className={`event-arch-card reveal reveal-delay-${index + 1}`}
               >
-                {/* Active Tracking Ribbon Pill */}
-                {isCurrentActive && (
-                  <div className="event-active-indicator">
-                    <span>✦ Currently Tracking ✦</span>
-                  </div>
-                )}
-
                 {/* Scalloped decorative arch crest */}
                 <svg viewBox="0 0 120 28" className="event-scallop-top" fill="none" aria-hidden="true">
                   <path
@@ -437,20 +356,6 @@ export function InvitationPage({ isRevealed, onReplayEnvelope }) {
                 </p>
                 <span className="event-attire-pill">{ev.attire}</span>
 
-                {/* Inline Card Countdown Tracker */}
-                <div className="event-card-countdown-box">
-                  <span className="countdown-box-label">Event Countdown</span>
-                  <div className="countdown-box-values">
-                    <span><strong>{cardRem.days}</strong>d</span>
-                    <span>:</span>
-                    <span><strong>{cardRem.hours}</strong>h</span>
-                    <span>:</span>
-                    <span><strong>{cardRem.minutes}</strong>m</span>
-                    <span>:</span>
-                    <span><strong>{cardRem.seconds}</strong>s</span>
-                  </div>
-                </div>
-
                 <div className="event-meta">
                   <div className="event-meta-row">
                     <Clock size={14} strokeWidth={1.6} style={{ color: 'var(--gold-bright)' }} />
@@ -464,7 +369,7 @@ export function InvitationPage({ isRevealed, onReplayEnvelope }) {
                   <div className="event-meta-sub">{ev.venueAddress}</div>
                 </div>
 
-                <div className="event-actions" onClick={(e) => e.stopPropagation()}>
+                <div className="event-actions">
                   <a
                     href={ev.mapsUrl}
                     target="_blank"
