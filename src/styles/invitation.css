@@ -226,21 +226,25 @@
   transform: translateY(-7px);
 }
 
-/* Irregular Torn Paper Edge at Header Bottom */
+/* Irregular Realistic Torn Paper Edge at Header Bottom */
 .torn-edge-bottom {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -15px;
-  height: 25px;
-  z-index: 5;
+  bottom: -24px;
+  height: 38px;
+  z-index: 10;
   pointer-events: none;
+  overflow: hidden;
 }
 
-.torn-edge-svg {
+.torn-edge-png {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: top;
   display: block;
+  filter: drop-shadow(0 4px 6px rgba(80, 15, 20, 0.25));
 }
 
 /* --------------------------------------------------------------------------

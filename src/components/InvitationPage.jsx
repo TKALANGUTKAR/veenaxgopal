@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import couplePortrait from '../assets/couple-portrait.jpg';
+import tornPaperEdgePng from '../assets/torn-paper-edge.png';
 import { downloadIcsFile, getGoogleCalendarUrl } from '../utils/calendar';
 import '../styles/invitation.css';
 
@@ -298,21 +299,13 @@ export function InvitationPage({ onReplayEnvelope }) {
           </div>
         </div>
 
-        {/* Realistic Torn Paper Bottom Edge */}
+        {/* Realistic High-Resolution Torn Paper Bottom Edge */}
         <div className="torn-edge-bottom" aria-hidden="true">
-          <svg viewBox="0 0 1200 40" preserveAspectRatio="none" className="torn-edge-svg">
-            <path
-              d="M0 0 L0 18 Q50 34, 100 16 T200 28 T300 12 T400 32 T500 18 T600 36 T700 14 T800 30 T900 16 T1000 34 T1100 18 T1200 28 L1200 0 Z"
-              fill="#801B20"
-            />
-            {/* Torn paper fiber edge highlight */}
-            <path
-              d="M0 18 Q50 34, 100 16 T200 28 T300 12 T400 32 T500 18 T600 36 T700 14 T800 30 T900 16 T1000 34 T1100 18 T1200 28"
-              stroke="rgba(245, 240, 231, 0.4)"
-              strokeWidth="1.5"
-              fill="none"
-            />
-          </svg>
+          <img
+            src={tornPaperEdgePng}
+            alt=""
+            className="torn-edge-png"
+          />
         </div>
       </header>
 
