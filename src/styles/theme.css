@@ -1,5 +1,9 @@
+/* ==========================================================================
+   GLOBAL THEME & RESETS
+   ========================================================================== */
+
 :root {
-  /* Editorial Wine/Burgundy & Cream Palette */
+  /* Editorial Wine/Burgundy & Cream Ivory Theme */
   --wine-dark: #320C13;
   --wine-deep: #44131C;
   --wine-rich: #541723;
@@ -10,7 +14,7 @@
   --cream-bg: #FAF6F0;
   --cream-card: #FFFFFF;
   --cream-border: #E8DFD5;
-  --cream-subtle: #F4EFE7;
+  --cream-subtle: #F5EFE8;
 
   --gold-accent: #C5A059;
   --gold-light: #DFBF7A;
@@ -20,12 +24,12 @@
   --text-muted: #6E5D62;
   --text-light: #FAF6F0;
 
-  /* Fonts */
-  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  /* Typography Pairing */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-cinzel: 'Cinzel', serif;
+  --font-cinzel: 'Cinzel', Georgia, serif;
   --font-script: 'Great Vibes', cursive;
-  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -39,7 +43,7 @@
 }
 
 html {
-  background-color: #20070B;
+  background-color: #1A0508;
   color: var(--text-dark);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -48,7 +52,7 @@ html {
 }
 
 body {
-  background: radial-gradient(circle at 50% 30%, #300C12 0%, #1A0508 60%, #0F0204 100%);
+  background: radial-gradient(circle at 50% 20%, #2D0A0F 0%, #170406 60%, #0A0203 100%);
   color: var(--text-dark);
   min-height: 100vh;
   overflow-x: hidden;
@@ -63,7 +67,7 @@ body.envelope-locked {
   height: 100vh;
 }
 
-/* Subtle texture overlay */
+/* Subtle Texture Overlay */
 .paper-grain-overlay {
   position: fixed;
   inset: 0;
@@ -88,7 +92,7 @@ body.envelope-locked {
     );
 }
 
-/* Audio toggle pill */
+/* Audio Toggle Pill */
 .audio-toggle {
   position: fixed;
   top: 1.25rem;
@@ -99,9 +103,10 @@ body.envelope-locked {
   gap: 0.55rem;
   padding: 0.5rem 0.95rem;
   border-radius: 999px;
-  border: 1px solid rgba(197, 160, 89, 0.4);
-  background: rgba(32, 7, 11, 0.85);
+  border: 1px solid rgba(223, 191, 122, 0.35);
+  background: rgba(45, 10, 15, 0.88);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #FFF2B2;
   font-family: var(--font-sans);
   font-size: 0.68rem;
@@ -114,8 +119,8 @@ body.envelope-locked {
 }
 
 .audio-toggle:hover {
-  border-color: var(--gold-accent);
-  background: rgba(48, 12, 18, 0.95);
+  border-color: var(--gold-light);
+  background: rgba(65, 15, 22, 0.95);
   transform: translateY(-1px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
 }
