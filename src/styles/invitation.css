@@ -1,55 +1,88 @@
 /* ==========================================================================
-   EDITORIAL WINE & CREAM INVITATION STYLING
-   Exact match to the vertical editorial wedding layout from the reference
+   EDITORIAL WINE & CREAM LUXURY INVITATION
+   Flawless responsive design for Mobile (360px+) and Desktop (1080p/4K)
    ========================================================================== */
 
+/* Outer Desktop Frame Wrapper: Gives a royal presentation on wide monitors */
 .editorial-invite-container {
-  max-width: 520px;
+  width: 100%;
+  max-width: 500px;
   margin: 0 auto;
   min-height: 100vh;
   background: var(--cream-bg);
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(197, 160, 89, 0.25),
+    0 25px 60px rgba(0, 0, 0, 0.5),
+    0 50px 100px rgba(15, 2, 4, 0.7);
   position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .editorial-invite-container {
+    margin: 2rem auto;
+    border-radius: 12px;
+    overflow: hidden;
+  }
 }
 
 /* --------------------------------------------------------------------------
-   1. TOP BURGUNDY / WINE HEADER
+   1. TOP BURGUNDY / WINE HERO HEADER
    -------------------------------------------------------------------------- */
 .wine-hero-header {
-  background: linear-gradient(180deg, #381016 0%, #4D1620 60%, #3C1118 100%);
+  background: linear-gradient(180deg, #320C13 0%, #48141D 50%, #380E16 100%);
   color: #FFFFFF;
-  padding: 3.5rem 1.5rem 3rem;
+  padding: 3.5rem 1.75rem 2.75rem;
   text-align: center;
   position: relative;
-  box-shadow: 0 8px 30px rgba(56, 16, 22, 0.4);
+  box-shadow: 0 8px 30px rgba(40, 10, 16, 0.35);
 }
 
 .wine-sacred-om {
-  font-family: var(--font-serif);
-  font-size: 0.92rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.2em;
   color: var(--gold-light);
-  margin-bottom: 1.6rem;
-  opacity: 0.85;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
-/* Date Badge Box */
+/* Exact Date Badge */
 .wine-date-badge {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  border-top: 1px solid rgba(223, 191, 122, 0.5);
-  border-bottom: 1px solid rgba(223, 191, 122, 0.5);
-  padding: 0.75rem 2rem;
+  position: relative;
+  padding: 0.6rem 2.2rem;
   margin-bottom: 1.5rem;
 }
 
+.wine-date-badge::before,
+.wine-date-badge::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(223, 191, 122, 0.7), transparent);
+}
+
+.wine-date-badge::before {
+  top: 0;
+}
+
+.wine-date-badge::after {
+  bottom: 0;
+}
+
 .badge-month {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-cinzel);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  color: #FFFFFF;
   text-transform: uppercase;
 }
 
@@ -57,48 +90,57 @@
   display: flex;
   align-items: center;
   gap: 1.2rem;
-  margin-top: 0.1rem;
+  margin-top: 0.2rem;
 }
 
 .badge-day-text,
 .badge-year-text {
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
-  font-weight: 600;
+  font-family: var(--font-cinzel);
+  font-size: 0.7rem;
+  font-weight: 500;
   letter-spacing: 0.24em;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.85);
   text-transform: uppercase;
 }
 
 .badge-day-number {
-  font-size: 3.2rem;
+  font-family: var(--font-display);
+  font-size: 3.4rem;
   line-height: 1;
   font-style: italic;
-  font-weight: 300;
-  color: #FFF2B2;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  font-weight: 400;
+  color: #FFF4D0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.02em;
 }
 
+/* Couple Names */
 .wine-couple-title {
-  font-size: clamp(2.3rem, 7vw, 3rem);
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 8vw, 3.2rem);
   font-weight: 400;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: #FFFFFF;
-  margin: 0.4rem 0 1.2rem;
-  line-height: 1.1;
+  margin: 0.3rem 0 1.2rem;
+  line-height: 1.12;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .wine-couple-title em {
+  font-family: var(--font-script);
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
+  font-size: 1.1em;
   color: var(--gold-light);
+  margin: 0 0.15em;
+  vertical-align: middle;
 }
 
 .wine-divider-line {
-  width: 90px;
+  width: 100px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(223, 191, 122, 0.6), transparent);
-  margin: 0 auto 1.8rem;
+  background: linear-gradient(90deg, transparent, rgba(223, 191, 122, 0.8), transparent);
+  margin: 0 auto 1.6rem;
 }
 
 /* FALTAN Countdown Wrap */
@@ -106,39 +148,45 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  background: rgba(0, 0, 0, 0.15);
+  padding: 1.1rem 1.5rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid rgba(223, 191, 122, 0.15);
+  max-width: 340px;
+  margin: 0 auto;
 }
 
 .faltan-label {
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.35em;
   text-transform: uppercase;
   color: var(--gold-light);
-  margin-bottom: 0.6rem;
-  opacity: 0.9;
+  margin-bottom: 0.5rem;
 }
 
 .wine-countdown-numbers {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  font-size: clamp(2.2rem, 6.5vw, 2.9rem);
+  gap: 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 7vw, 2.8rem);
   font-weight: 300;
   color: #FFFFFF;
-  letter-spacing: 0.04em;
   line-height: 1;
 }
 
 .countdown-digit {
   font-variant-numeric: tabular-nums;
   display: inline-block;
-  min-width: 1.2em;
+  min-width: 1.15em;
+  text-align: center;
 }
 
 .countdown-colon {
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   color: var(--gold-light);
   opacity: 0.8;
   transform: translateY(-2px);
@@ -147,28 +195,30 @@
 .wine-countdown-labels {
   display: flex;
   justify-content: space-between;
-  width: min(85%, 280px);
-  margin-top: 0.5rem;
+  width: 100%;
+  max-width: 260px;
+  margin-top: 0.4rem;
   font-family: var(--font-sans);
-  font-size: 0.6rem;
+  font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.75);
   text-transform: uppercase;
 }
 
 /* --------------------------------------------------------------------------
-   2. CREAM BODY SECTION & BOTANICAL GARLAND
+   2. CREAM BODY CONTENT & BOTANICAL GARLAND
    -------------------------------------------------------------------------- */
 .cream-body-content {
   background: var(--cream-bg);
-  padding: 2.5rem 1.6rem 4rem;
+  padding: 2.2rem 1.5rem 3.5rem;
   text-align: center;
+  flex: 1;
 }
 
 .garland-wrap {
   width: 100%;
-  max-width: 360px;
+  max-width: 380px;
   margin: 0 auto 1.5rem;
 }
 
@@ -178,15 +228,18 @@
   display: block;
 }
 
-/* Framed Couple Photo */
+/* Framed Couple Portrait */
 .editorial-portrait-frame {
   width: 100%;
-  max-width: 380px;
+  max-width: 360px;
   margin: 0 auto 2rem;
   border-radius: 4px;
   overflow: hidden;
-  box-shadow: 0 12px 36px rgba(56, 16, 22, 0.14);
-  border: 1px solid var(--cream-border);
+  box-shadow:
+    0 10px 30px rgba(50, 12, 19, 0.12),
+    0 0 0 1px var(--cream-border);
+  background: #FFFFFF;
+  padding: 6px;
 }
 
 .editorial-couple-photo {
@@ -195,15 +248,17 @@
   display: block;
   object-fit: cover;
   aspect-ratio: 3 / 4;
+  border-radius: 2px;
 }
 
 /* Editorial Welcome Quote */
 .editorial-welcome-quote {
-  max-width: 400px;
+  max-width: 380px;
   margin: 0 auto 2.5rem;
 }
 
 .quote-text {
+  font-family: var(--font-serif);
   font-size: 1.35rem;
   font-style: italic;
   line-height: 1.5;
@@ -213,7 +268,8 @@
 
 .quote-sub {
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--text-muted);
 }
@@ -223,18 +279,21 @@
    -------------------------------------------------------------------------- */
 .featured-reception-card {
   max-width: 380px;
-  margin: 0 auto 2.8rem;
-  padding: 2.2rem 1.5rem;
+  margin: 0 auto 2.5rem;
+  padding: 2.2rem 1.6rem;
   background: #FFFFFF;
   border: 1px solid var(--cream-border);
-  border-radius: 6px;
-  box-shadow: 0 8px 24px rgba(56, 16, 22, 0.06);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(50, 12, 19, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .reception-glasses-icon {
-  width: 38px;
-  height: 38px;
-  margin: 0 auto 0.8rem;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.75rem;
 }
 
 .toast-svg {
@@ -243,73 +302,77 @@
 }
 
 .reception-time {
-  display: block;
-  font-size: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
   font-style: italic;
   color: var(--wine-accent);
   margin-bottom: 0.35rem;
 }
 
 .reception-title {
-  font-size: 1.45rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-family: var(--font-cinzel);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   color: var(--wine-dark);
   margin-bottom: 0.4rem;
+  line-height: 1.3;
 }
 
 .reception-venue {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-dark);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
 }
 
 .reception-city {
-  font-size: 0.95rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
   font-style: italic;
   color: var(--text-muted);
   margin-bottom: 1.4rem;
 }
 
 .wine-pill-btn {
-  display: inline-block;
-  padding: 0.65rem 1.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 2rem;
   border-radius: 999px;
   background: var(--wine-rich);
   color: #FFFFFF;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(88, 27, 38, 0.3);
+  box-shadow: 0 4px 14px rgba(84, 23, 35, 0.3);
   transition: all 300ms var(--ease-luxury);
 }
 
 .wine-pill-btn:hover {
   background: var(--wine-accent);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(88, 27, 38, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(84, 23, 35, 0.45);
 }
 
-/* Section divider diamond */
+/* Diamond Divider */
 .editorial-section-divider {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 2rem auto;
+  margin: 2.2rem auto;
 }
 
 .divider-diamond {
   color: var(--gold-accent);
-  font-size: 0.75rem;
-  opacity: 0.8;
+  font-size: 0.85rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -321,11 +384,25 @@
 }
 
 .itinerary-main-heading {
-  font-size: 1.45rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-family: var(--font-cinzel);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   color: var(--wine-dark);
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.6rem;
+  position: relative;
+  display: inline-block;
+}
+
+.itinerary-main-heading::after {
+  content: '';
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: -8px;
+  height: 1px;
+  background: var(--gold-accent);
+  opacity: 0.6;
 }
 
 .vertical-timeline-tree {
@@ -333,22 +410,22 @@
   padding: 1rem 0;
 }
 
-/* Center timeline vertical bar */
+/* Center timeline line */
 .timeline-center-axis {
   position: absolute;
-  top: 10px;
-  bottom: 10px;
+  top: 15px;
+  bottom: 15px;
   left: 50%;
   width: 2px;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, rgba(88, 27, 38, 0.2) 0%, rgba(88, 27, 38, 0.5) 50%, rgba(88, 27, 38, 0.2) 100%);
+  background: linear-gradient(180deg, rgba(84, 23, 35, 0.15) 0%, rgba(84, 23, 35, 0.45) 50%, rgba(84, 23, 35, 0.15) 100%);
 }
 
 .timeline-branch-row {
   position: relative;
   display: flex;
   align-items: center;
-  margin-bottom: 2rem;
+  margin-bottom: 2.2rem;
   width: 100%;
 }
 
@@ -362,43 +439,49 @@
   padding-left: 50%;
 }
 
-/* Center node dot */
+/* Center node circle */
 .timeline-center-node {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: var(--wine-rich);
   border: 2px solid #FFFFFF;
-  box-shadow: 0 0 0 1px var(--wine-rich);
+  box-shadow: 0 0 0 1px rgba(84, 23, 35, 0.4);
   z-index: 2;
 }
 
 .branch-content-box {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 1rem;
+  gap: 0.85rem;
 }
 
 .branch-left .branch-content-box {
   flex-direction: row-reverse;
   text-align: right;
-  margin-right: 1.2rem;
+  margin-right: 1.4rem;
 }
 
 .branch-right .branch-content-box {
   text-align: left;
-  margin-left: 1.2rem;
+  margin-left: 1.4rem;
 }
 
 .branch-icon-wrap {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(50, 12, 19, 0.08);
+  padding: 4px;
 }
 
 .step-svg-icon {
@@ -412,16 +495,20 @@
 }
 
 .branch-time {
-  font-size: 0.82rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
   font-style: italic;
   color: var(--wine-accent);
+  line-height: 1.2;
 }
 
 .branch-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-family: var(--font-cinzel);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   color: var(--wine-dark);
+  line-height: 1.2;
 }
 
 .branch-subtitle {
@@ -436,21 +523,24 @@
 .dresscode-section {
   max-width: 380px;
   margin: 0 auto 3rem;
-  padding: 1.8rem 1.4rem;
+  padding: 2rem 1.6rem;
   background: #FFFFFF;
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px solid var(--cream-border);
+  box-shadow: 0 6px 20px rgba(50, 12, 19, 0.04);
 }
 
 .dresscode-heading {
-  font-size: 1.3rem;
-  font-weight: 500;
+  font-family: var(--font-cinzel);
+  font-size: 1.25rem;
+  font-weight: 600;
   letter-spacing: 0.16em;
   color: var(--wine-dark);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
 }
 
 .dresscode-style {
+  font-family: var(--font-serif);
   font-size: 1.05rem;
   font-style: italic;
   color: var(--wine-accent);
@@ -458,7 +548,7 @@
 }
 
 .dresscode-illustration {
-  width: 80px;
+  width: 85px;
   margin: 0 auto 1.2rem;
 }
 
@@ -469,7 +559,8 @@
 }
 
 .dresscode-note {
-  font-size: 0.92rem;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
   font-style: italic;
   line-height: 1.6;
   color: var(--text-muted);
@@ -479,26 +570,27 @@
    6. RSVP FORM & FOOTER
    -------------------------------------------------------------------------- */
 .editorial-rsvp-box {
-  max-width: 420px;
+  max-width: 400px;
   margin: 0 auto 3rem;
-  padding: 2.2rem 1.6rem;
+  padding: 2.2rem 1.75rem;
   background: #FFFFFF;
   border: 1px solid var(--cream-border);
   border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(56, 16, 22, 0.07);
+  box-shadow: 0 10px 30px rgba(50, 12, 19, 0.06);
 }
 
 .rsvp-badge {
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--wine-accent);
 }
 
 .rsvp-title {
-  font-size: 1.7rem;
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   color: var(--wine-dark);
@@ -506,10 +598,11 @@
 }
 
 .rsvp-subtitle {
-  font-size: 0.95rem;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
   font-style: italic;
   color: var(--text-muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.6rem;
 }
 
 .editorial-rsvp-form {
@@ -522,14 +615,14 @@
 .editorial-select,
 .editorial-textarea {
   width: 100%;
-  padding: 0.75rem 1rem;
+  padding: 0.8rem 1rem;
   border-radius: 6px;
   border: 1px solid var(--cream-border);
   background: var(--cream-subtle);
   font-family: var(--font-sans);
   font-size: 0.88rem;
   color: var(--text-dark);
-  transition: border-color 300ms ease;
+  transition: border-color 300ms ease, background 300ms ease;
 }
 
 .editorial-input:focus,
@@ -557,7 +650,7 @@
   border: 1px solid var(--cream-border);
   background: var(--cream-subtle);
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-muted);
   cursor: pointer;
@@ -583,41 +676,42 @@
   background: var(--wine-rich);
   color: #FFFFFF;
   font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(88, 27, 38, 0.3);
+  box-shadow: 0 4px 16px rgba(84, 23, 35, 0.3);
   transition: all 300ms ease;
   margin-top: 0.5rem;
 }
 
 .wine-submit-btn:hover {
   background: var(--wine-accent);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .rsvp-success-message {
-  padding: 1rem 0.5rem;
+  padding: 1.2rem 0.5rem;
 }
 
 .success-title {
-  font-size: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
   color: var(--wine-dark);
   margin-bottom: 0.6rem;
 }
 
 .success-body {
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   line-height: 1.7;
   color: var(--text-muted);
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.4rem;
 }
 
 .wine-outline-btn {
-  padding: 0.6rem 1.4rem;
+  padding: 0.65rem 1.5rem;
   border-radius: 999px;
   border: 1px solid var(--wine-rich);
   background: transparent;
@@ -625,7 +719,7 @@
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
   transition: all 300ms ease;
@@ -633,6 +727,7 @@
 
 .wine-outline-btn:hover {
   background: var(--wine-light);
+  transform: translateY(-1px);
 }
 
 /* Editorial Footer */
@@ -642,9 +737,10 @@
 }
 
 .editorial-monogram {
-  font-size: 2.2rem;
+  font-family: var(--font-serif);
+  font-size: 2.3rem;
   color: var(--wine-dark);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.3rem;
 }
 
 .editorial-monogram span {
@@ -652,7 +748,8 @@
 }
 
 .footer-date {
-  font-size: 0.95rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
   font-style: italic;
   color: var(--text-muted);
   margin-bottom: 1.2rem;
