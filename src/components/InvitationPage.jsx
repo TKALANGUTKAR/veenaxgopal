@@ -9,7 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import couplePortrait from '../assets/couple-portrait.jpg';
-import tornPaperEdgePng from '../assets/torn-paper-edge.png';
+import userTornEdgePng from '../assets/user-torn-edge.png';
 import { downloadIcsFile, getGoogleCalendarUrl } from '../utils/calendar';
 import '../styles/invitation.css';
 
@@ -186,7 +186,7 @@ export function BotanicalSideCluster() {
       {/* Curving branch */}
       <path d="M10 110 C20 70, 45 40, 95 20" stroke="#899477" strokeWidth="1.6" strokeLinecap="round" />
       <path d="M25 85 C38 60, 60 50, 85 45" stroke="#A2AD91" strokeWidth="1.2" strokeLinecap="round" />
-      
+
       {/* Sage leaves */}
       <path d="M40 70 C48 55, 62 58, 66 72 C55 76, 45 78, 40 70 Z" fill="#899477" opacity="0.85" />
       <path d="M65 42 C72 28, 86 32, 90 46 C80 50, 70 50, 65 42 Z" fill="#A2AD91" opacity="0.8" />
@@ -299,12 +299,12 @@ export function InvitationPage({ onReplayEnvelope }) {
           </div>
         </div>
 
-        {/* Realistic High-Resolution Torn Paper Bottom Edge */}
-        <div className="torn-edge-bottom" aria-hidden="true">
+        {/* Exact Torn Paper Ripped Edge Seam */}
+        <div className="exact-torn-seam-wrap" aria-hidden="true">
           <img
-            src={tornPaperEdgePng}
+            src={userTornEdgePng}
             alt=""
-            className="torn-edge-png"
+            className="exact-torn-seam-img"
           />
         </div>
       </header>
@@ -329,7 +329,7 @@ export function InvitationPage({ onReplayEnvelope }) {
             <div className="torn-photo-container">
               {/* Torn photo top jagged edge */}
               <div className="photo-torn-top" aria-hidden="true" />
-              
+
               <img
                 src={couplePortrait}
                 alt="Veena and Gopal smiling together"

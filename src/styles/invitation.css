@@ -226,25 +226,23 @@
   transform: translateY(-7px);
 }
 
-/* Irregular Realistic Torn Paper Edge at Header Bottom */
-.torn-edge-bottom {
+/* Exact Torn Paper Ripped Edge Transition (Matching User Upload) */
+.exact-torn-seam-wrap {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -24px;
-  height: 38px;
-  z-index: 10;
+  bottom: -48px;
+  height: 65px;
+  z-index: 15;
   pointer-events: none;
-  overflow: hidden;
 }
 
-.torn-edge-png {
+.exact-torn-seam-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top;
+  object-fit: fill;
   display: block;
-  filter: drop-shadow(0 4px 6px rgba(80, 15, 20, 0.25));
+  filter: drop-shadow(0 4px 6px rgba(60, 10, 15, 0.4));
 }
 
 /* --------------------------------------------------------------------------
