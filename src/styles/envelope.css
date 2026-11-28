@@ -1,0 +1,455 @@
+/* ==========================================================================
+   ROYAL VELVET & GOLD EXACT ENVELOPE THEME
+   Replicates the exact royal maroon card with gold filigree and falling petals
+   ========================================================================== */
+
+.envelope-stage.royal-velvet-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #360707 0%, #200303 60%, #110101 100%);
+  overflow: hidden;
+  transition: opacity 1000ms var(--ease-luxury), visibility 1000ms var(--ease-luxury);
+}
+
+.envelope-stage.royal-velvet-stage.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   3D Falling Golden Rose Petals
+   -------------------------------------------------------------------------- */
+.falling-petals-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 55;
+  overflow: hidden;
+}
+
+.falling-petal {
+  position: absolute;
+  top: -80px;
+  opacity: 0.85;
+  animation-name: fallPetal;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-iteration-count: infinite;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+@keyframes fallPetal {
+  0% {
+    transform: translate3d(0, -60px, 0) rotateZ(0deg) rotateY(0deg) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(24px, 48vh, 0) rotateZ(120deg) rotateY(180deg) scale(1.1);
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-18px, 105vh, 0) rotateZ(280deg) rotateY(360deg) scale(0.95);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Outer Regal Gold Border Frame & Floral Accents
+   -------------------------------------------------------------------------- */
+.royal-outer-frame {
+  position: absolute;
+  inset: clamp(10px, 2.5vw, 28px);
+  pointer-events: none;
+  z-index: 10;
+  border: 2px solid #D4A853;
+  box-shadow:
+    0 0 25px rgba(212, 168, 83, 0.35),
+    inset 0 0 25px rgba(212, 168, 83, 0.2);
+}
+
+.royal-frame-inner-hairline {
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(229, 185, 89, 0.55);
+}
+
+/* 4 Corner Bouquets */
+.royal-corner {
+  position: absolute;
+  width: clamp(140px, 24vw, 240px);
+  height: clamp(140px, 24vw, 240px);
+  z-index: 15;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75));
+  transition: transform 1200ms var(--ease-luxury), opacity 1000ms ease;
+}
+
+.royal-corner.top-left {
+  top: -8px;
+  left: -8px;
+}
+
+.royal-corner.top-right {
+  top: -8px;
+  right: -8px;
+}
+
+.royal-corner.bottom-left {
+  bottom: -8px;
+  left: -8px;
+}
+
+.royal-corner.bottom-right {
+  bottom: -8px;
+  right: -8px;
+}
+
+/* Top & Bottom Center Brooches */
+.royal-brooch-top {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  z-index: 16;
+}
+
+.royal-brooch-bottom {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  z-index: 16;
+}
+
+/* Top Grand Centerpiece */
+.royal-top-centerpiece {
+  position: absolute;
+  top: clamp(14px, 3vh, 32px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(88vw, 440px);
+  height: auto;
+  z-index: 14;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.8));
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Envelope Container
+   -------------------------------------------------------------------------- */
+.envelope-interactive-area {
+  position: relative;
+  z-index: 25;
+  width: min(88vw, 480px);
+  margin-top: clamp(2rem, 8vh, 5.5rem);
+  perspective: 1600px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.royal-envelope-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  min-height: 290px;
+  background: #2A0505;
+  border: 2px solid #D4A853;
+  box-shadow:
+    0 30px 60px -15px rgba(0, 0, 0, 0.85),
+    0 0 35px rgba(212, 168, 83, 0.35),
+    inset 0 0 15px rgba(0, 0, 0, 0.8);
+  transform-style: preserve-3d;
+  transition: transform 800ms var(--ease-luxury), box-shadow 800ms var(--ease-luxury);
+}
+
+.envelope-interactive-area:hover .royal-envelope-box:not(.is-unsealed) {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow:
+    0 38px 70px -15px rgba(0, 0, 0, 0.95),
+    0 0 45px rgba(212, 168, 83, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   Inner Golden Bordered Invitation Card (Slides Up)
+   -------------------------------------------------------------------------- */
+.royal-inner-card {
+  position: absolute;
+  inset: 12px;
+  z-index: 2;
+  background: radial-gradient(ellipse at center, #3F0B0B 0%, #200404 100%);
+  border: 2.5px solid #E5B959;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.7),
+    inset 0 0 25px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  transition: transform 1200ms var(--ease-luxury), opacity 900ms ease;
+  will-change: transform;
+}
+
+.card-gold-inner-border {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(229, 185, 89, 0.6);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.card-top-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #E5B959;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.card-invitation-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: #FFF2B2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 12px rgba(229, 185, 89, 0.4);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.card-gold-crest-line {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #E5B959, transparent);
+  margin: 0.4rem 0;
+}
+
+.card-couple-preview {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  color: #FDE69E;
+  margin: 0.1rem 0;
+}
+
+.card-couple-preview em {
+  font-style: italic;
+  color: #FFF2B2;
+}
+
+.card-date-preview {
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #C6943E;
+  margin-top: 0.2rem;
+}
+
+/* Card Reveal Animation: Slides Upwards */
+.royal-envelope-box.is-card-revealed .royal-inner-card {
+  z-index: 8;
+  transform: translate3d(0, -110px, 40px) scale(1.02);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.85),
+    0 0 40px rgba(229, 185, 89, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Lower Envelope Body (Velvet Triangular Folds)
+   -------------------------------------------------------------------------- */
+.royal-envelope-body {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Left & Right Triangular Velvet Pockets with Gold Border */
+.body-triangular-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(135deg, #250303 0%, #170101 100%);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  border-left: 2px solid #D4A853;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.body-triangular-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(225deg, #250303 0%, #170101 100%);
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  border-right: 2px solid #D4A853;
+  box-shadow: -4px 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.body-triangular-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, #320606 0%, #1A0202 100%);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  border-bottom: 2px solid #D4A853;
+  box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   3D Triangular Top Flap
+   -------------------------------------------------------------------------- */
+.royal-envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 90%;
+  z-index: 6;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transform-style: preserve-3d;
+  transition: transform 1100ms var(--ease-luxury) 200ms, z-index 0s linear 550ms;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.royal-flap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.8));
+}
+
+.royal-envelope-box.is-opening .royal-envelope-flap {
+  transform: rotateX(178deg);
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Center Winged Royal Seal
+   -------------------------------------------------------------------------- */
+.royal-seal-anchor {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: clamp(160px, 36%, 210px);
+  pointer-events: none;
+  transition: opacity 700ms var(--ease-luxury), transform 850ms var(--ease-luxury);
+  will-change: transform, opacity;
+}
+
+.envelope-interactive-area:hover .royal-envelope-box:not(.is-unsealed) .royal-seal-anchor {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.royal-envelope-box.is-unsealed .royal-seal-anchor {
+  opacity: 0;
+  transform: translate(-50%, -65%) scale(0.85);
+}
+
+/* --------------------------------------------------------------------------
+   Pulsing "Tap to Open" Prompt
+   -------------------------------------------------------------------------- */
+.royal-open-prompt {
+  margin-top: clamp(1.4rem, 4vh, 2.5rem);
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.royal-open-prompt.is-hidden {
+  opacity: 0 !important;
+  transform: translateY(10px);
+}
+
+.royal-prompt-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.8rem;
+  border-radius: 999px;
+  background: rgba(30, 4, 4, 0.85);
+  border: 1.5px solid #D4A853;
+  color: #FFF2B2;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  box-shadow:
+    0 0 25px rgba(212, 168, 83, 0.45),
+    0 8px 24px rgba(0, 0, 0, 0.8);
+  animation: promptPulse 3s ease-in-out infinite;
+}
+
+.prompt-sparkle {
+  color: #FFEAA7;
+  font-size: 0.8rem;
+}
+
+@keyframes promptPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(212, 168, 83, 0.35), 0 8px 20px rgba(0, 0, 0, 0.7);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(212, 168, 83, 0.7), 0 12px 28px rgba(0, 0, 0, 0.85);
+    transform: translateY(-2px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Adaptations
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .royal-outer-frame {
+    inset: 8px;
+  }
+
+  .envelope-interactive-area {
+    width: 92vw;
+    margin-top: 5rem;
+  }
+
+  .royal-corner {
+    width: 130px;
+    height: 130px;
+  }
+
+  .royal-top-centerpiece {
+    width: 86vw;
+    top: 10px;
+  }
+
+  .royal-prompt-content {
+    font-size: 0.65rem;
+    padding: 0.65rem 1.3rem;
+  }
+}
