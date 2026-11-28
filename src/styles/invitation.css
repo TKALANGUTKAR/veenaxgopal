@@ -1,16 +1,13 @@
 /* ==========================================================================
-   EDITORIAL LUXURY WEDDING INVITATION
-   Exact layout matching the reference image:
-   - Rich burgundy/wine header with date badge and countdown
-   - Watercolor floral garland
-   - Framed couple portrait
-   - Featured Reception badge with 'Ver ubicación'
-   - Vertical milestone timeline with icons
-   - Dress code illustration
-   - Clean responsive RSVP form and monogram footer
+   VINTAGE ROMANTIC EDITORIAL WEDDING INVITATION
+   - Rustic torn-paper collage aesthetic
+   - Warm ivory/cream (#F5F0E7) & deep burgundy (#801B20)
+   - Great Vibes calligraphy & Cormorant Garamond headings
+   - Black and white romantic photography with torn edges
+   - Soft white watercolor flowers & sage green leaves
    ========================================================================== */
 
-/* Outer Desktop Frame Wrapper */
+/* Outer Desktop Frame Container */
 .editorial-invite-container {
   width: 100%;
   max-width: 480px;
@@ -18,10 +15,10 @@
   min-height: 100vh;
   background: var(--cream-bg);
   box-shadow:
-    0 0 0 1px rgba(223, 191, 122, 0.35),
-    0 0 45px rgba(223, 191, 122, 0.12),
-    0 25px 60px rgba(0, 0, 0, 0.7),
-    0 60px 120px rgba(8, 1, 2, 0.9);
+    0 0 0 1px rgba(128, 27, 32, 0.2),
+    0 0 50px rgba(223, 191, 122, 0.12),
+    0 30px 70px rgba(0, 0, 0, 0.7),
+    0 60px 120px rgba(10, 2, 4, 0.85);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -30,278 +27,357 @@
 @media (min-width: 768px) {
   .editorial-invite-container {
     margin: 2.5rem auto 4rem;
-    border-radius: 16px;
+    border-radius: 12px;
     overflow: hidden;
   }
 }
 
 /* --------------------------------------------------------------------------
-   1. TOP BURGUNDY / WINE HERO HEADER
+   1. TOP BURGUNDY (#801B20) TORN PAPER COLLAGE SECTION
    -------------------------------------------------------------------------- */
-.wine-hero-header {
-  background: linear-gradient(180deg, #2D080E 0%, #441119 50%, #300A10 100%);
+.vintage-wine-header {
+  background: var(--burgundy);
+  background-image:
+    radial-gradient(circle at 50% 25%, #962228 0%, #801B20 55%, #631216 100%);
   color: #FFFFFF;
-  padding: 3.5rem 1.5rem 2.8rem;
-  text-align: center;
   position: relative;
-  box-shadow: 0 10px 30px rgba(25, 5, 8, 0.4);
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(80, 15, 20, 0.35);
+  padding-bottom: 2rem;
 }
 
-.wine-sacred-om {
-  font-family: var(--font-display);
+.wine-header-inner {
+  padding: 3.2rem 1.6rem 1.2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.sacred-heading {
+  font-family: var(--font-headings);
   font-size: 0.95rem;
   letter-spacing: 0.22em;
   color: var(--gold-light);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
   opacity: 0.92;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
-/* Exact Date Badge */
-.wine-date-badge {
+.heading-eyebrow {
+  display: inline-block;
+  font-family: var(--font-headings);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: var(--cream-bg);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+/* Large Calligraphy Names (Great Vibes / Pinyon Script) */
+.calligraphy-couple-names {
+  font-family: var(--font-names);
+  font-size: clamp(3rem, 11vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin: 0.2rem 0 1.2rem;
+  text-shadow: 0 2px 8px rgba(50, 8, 10, 0.5);
+}
+
+.calligraphy-ampersand {
+  font-family: var(--font-names);
+  font-size: 1.1em;
+  color: var(--gold-light);
+  margin: 0 0.15em;
+  vertical-align: middle;
+}
+
+/* Date Row */
+.vintage-date-row {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  position: relative;
-  padding: 0.75rem 2.5rem;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.2rem;
 }
 
-.wine-date-badge::before,
-.wine-date-badge::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(223, 191, 122, 0.8), transparent);
-}
-
-.wine-date-badge::before {
-  top: 0;
-}
-
-.wine-date-badge::after {
-  bottom: 0;
-}
-
-.badge-month {
-  font-family: var(--font-cinzel);
+.date-month {
+  font-family: var(--font-headings);
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.36em;
   color: #FFFFFF;
   text-transform: uppercase;
+  margin-bottom: 0.2rem;
 }
 
-.badge-day-row {
+.date-center {
   display: flex;
   align-items: center;
   gap: 1.2rem;
-  margin-top: 0.15rem;
 }
 
-.badge-day-text,
-.badge-year-text {
-  font-family: var(--font-cinzel);
-  font-size: 0.72rem;
+.date-day-text,
+.date-year {
+  font-family: var(--font-headings);
+  font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.24em;
   color: rgba(255, 255, 255, 0.85);
   text-transform: uppercase;
 }
 
-.badge-day-number {
-  font-family: var(--font-display);
-  font-size: 3.5rem;
+.date-number {
+  font-family: var(--font-headings);
+  font-size: 3.4rem;
   line-height: 1;
   font-style: italic;
   font-weight: 400;
   color: #FFF4D0;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
-  letter-spacing: -0.02em;
-}
-
-/* Couple Names */
-.wine-couple-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.3rem, 7.5vw, 3.1rem);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  color: #FFFFFF;
-  margin: 0.4rem 0 1.2rem;
-  line-height: 1.15;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-.wine-couple-title em {
-  font-family: var(--font-script);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.15em;
-  color: var(--gold-light);
-  margin: 0 0.2em;
-  vertical-align: middle;
-}
-
-.wine-divider-line {
-  width: 90px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(223, 191, 122, 0.85), transparent);
-  margin: 0 auto 1.6rem;
-}
-
-/* FALTAN Countdown Wrap */
-.wine-countdown-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: rgba(0, 0, 0, 0.22);
-  padding: 1.1rem 1.6rem 0.95rem;
-  border-radius: 8px;
-  border: 1px solid rgba(223, 191, 122, 0.2);
-  max-width: 320px;
-  margin: 0 auto;
-}
-
-.faltan-label {
-  font-family: var(--font-cinzel);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.36em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  margin-bottom: 0.45rem;
-}
-
-.wine-countdown-numbers {
+/* Decorative Separator: Thin horizontal line with heart symbol */
+.heart-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.2rem;
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 6.5vw, 2.6rem);
-  font-weight: 300;
-  color: #FFFFFF;
-  line-height: 1;
-}
-
-.countdown-digit {
-  font-variant-numeric: tabular-nums;
-  display: inline-block;
-  min-width: 1.15em;
-  text-align: center;
-}
-
-.countdown-colon {
-  font-size: 1.5rem;
+  gap: 0.9rem;
+  max-width: 240px;
+  margin: 0.8rem auto 1.4rem;
   color: var(--gold-light);
-  opacity: 0.85;
-  transform: translateY(-2px);
 }
 
-.wine-countdown-labels {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 250px;
-  margin-top: 0.4rem;
-  font-family: var(--font-sans);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.75);
+.heart-divider .divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0.75;
+}
+
+.divider-heart-icon {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.heart-divider.cream-theme {
+  color: var(--burgundy);
+  max-width: 260px;
+  margin: 2.2rem auto;
+}
+
+/* 4-Column Countdown Timer (FALTAN) */
+.vintage-countdown-box {
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(245, 240, 231, 0.2);
+  border-radius: 8px;
+  padding: 1rem 1.4rem 0.85rem;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+.countdown-eyebrow {
+  font-family: var(--font-headings);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
   text-transform: uppercase;
+  color: var(--gold-light);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.countdown-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.countdown-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 48px;
+}
+
+.countdown-value {
+  font-family: var(--font-headings);
+  font-size: 2.2rem;
+  line-height: 1;
+  font-weight: 400;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-tag {
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 0.35rem;
+}
+
+.countdown-separator {
+  font-size: 1.4rem;
+  color: var(--gold-light);
+  opacity: 0.75;
+  transform: translateY(-7px);
+}
+
+/* Irregular Torn Paper Edge at Header Bottom */
+.torn-edge-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -15px;
+  height: 25px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.torn-edge-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* --------------------------------------------------------------------------
-   2. CREAM BODY CONTENT & BOTANICAL GARLAND
+   2. WARM IVORY / CREAM BODY CONTENT & TORN PHOTO COLLAGE
    -------------------------------------------------------------------------- */
-.cream-body-content {
+.warm-cream-body {
   background: var(--cream-bg);
-  padding: 2.2rem 1.5rem 3.5rem;
+  padding: 2.8rem 1.6rem 3.5rem;
+  position: relative;
   text-align: center;
   flex: 1;
 }
 
-.garland-wrap {
-  width: 100%;
-  max-width: 360px;
-  margin: 0 auto 1.5rem;
+/* Botanical Left Cluster */
+.botanical-left-flourish {
+  position: absolute;
+  top: 1.5rem;
+  left: 0.5rem;
+  width: 90px;
+  height: 90px;
+  pointer-events: none;
+  z-index: 3;
 }
 
-.botanical-garland-svg {
+.botanical-side-cluster-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.garland-container {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto 1.6rem;
+}
+
+.botanical-watercolor-svg {
   width: 100%;
   height: auto;
   display: block;
 }
 
-/* Framed Couple Portrait */
-.editorial-portrait-frame {
-  width: 100%;
-  max-width: 340px;
-  margin: 0 auto 2rem;
-  border-radius: 4px;
-  overflow: hidden;
-  box-shadow:
-    0 12px 32px rgba(50, 12, 19, 0.12),
-    0 0 0 1px var(--cream-border);
-  background: #FFFFFF;
-  padding: 6px;
+/* Black & White Photograph with Irregular Torn Paper Border */
+.torn-photo-wrapper {
+  max-width: 360px;
+  margin: 0 auto 2.2rem;
 }
 
-.editorial-couple-photo {
+.torn-photo-paper-shadow {
+  background: var(--pure-white);
+  padding: 10px 10px 14px;
+  border-radius: 2px;
+  box-shadow:
+    0 1px 3px rgba(87, 58, 54, 0.1),
+    0 12px 28px rgba(87, 58, 54, 0.14),
+    0 0 0 1px rgba(227, 217, 204, 0.8);
+  transform: rotate(-0.8deg);
+  transition: transform 400ms var(--ease-luxury);
+}
+
+.torn-photo-paper-shadow:hover {
+  transform: rotate(0deg) scale(1.01);
+}
+
+.torn-photo-container {
+  position: relative;
+  overflow: hidden;
+  background: #111111;
+  border-radius: 1px;
+}
+
+/* Pure Black and White Romantic Photo with Vintage Contrast */
+.vintage-bw-photo {
   width: 100%;
   height: auto;
   display: block;
   object-fit: cover;
   aspect-ratio: 3 / 4;
-  border-radius: 2px;
+  filter: grayscale(100%) contrast(108%) brightness(98%);
 }
 
-/* Editorial Welcome Quote */
-.editorial-welcome-quote {
+.photo-caption {
+  font-family: var(--font-headings);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--muted-brown);
+  margin-top: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+/* Romantic Message */
+.romantic-message-card {
   max-width: 360px;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 2.2rem;
 }
 
-.quote-text {
-  font-family: var(--font-serif);
-  font-size: 1.3rem;
+.message-quote {
+  font-family: var(--font-headings);
+  font-size: 1.35rem;
   font-style: italic;
   line-height: 1.55;
-  color: var(--wine-dark);
-  margin-bottom: 0.8rem;
+  color: var(--burgundy);
+  margin-bottom: 0.75rem;
 }
 
-.quote-sub {
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
+.message-sub {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
   font-weight: 400;
-  line-height: 1.7;
-  color: var(--text-muted);
+  line-height: 1.75;
+  color: var(--muted-brown);
 }
 
 /* --------------------------------------------------------------------------
-   3. FEATURED EVENT CARD (RECEPCIÓN)
+   3. VINTAGE CARD STYLING & FEATURED RECEPTION
    -------------------------------------------------------------------------- */
-.featured-reception-card {
-  max-width: 360px;
-  margin: 0 auto 2.5rem;
-  padding: 2.2rem 1.5rem;
-  background: #FFFFFF;
+.vintage-card {
+  background: var(--cream-card);
   border: 1px solid var(--cream-border);
-  border-radius: 10px;
-  box-shadow: 0 8px 26px rgba(50, 12, 19, 0.05);
+  border-radius: 8px;
+  padding: 2.2rem 1.6rem;
+  box-shadow:
+    0 6px 20px rgba(87, 58, 54, 0.06),
+    0 1px 3px rgba(87, 58, 54, 0.04);
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.featured-reception {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.reception-glasses-icon {
-  width: 42px;
-  height: 42px;
-  margin-bottom: 0.75rem;
+.reception-icon-wrap {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.8rem;
 }
 
 .toast-svg {
@@ -310,19 +386,19 @@
 }
 
 .reception-time {
-  font-family: var(--font-serif);
+  font-family: var(--font-headings);
   font-size: 1.25rem;
   font-style: italic;
-  color: var(--wine-accent);
+  color: var(--burgundy);
   margin-bottom: 0.35rem;
 }
 
 .reception-title {
-  font-family: var(--font-cinzel);
-  font-size: 1.25rem;
+  font-family: var(--font-headings);
+  font-size: 1.3rem;
   font-weight: 600;
   letter-spacing: 0.16em;
-  color: var(--wine-dark);
+  color: var(--burgundy);
   margin-bottom: 0.4rem;
   line-height: 1.3;
 }
@@ -333,25 +409,25 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-dark);
+  color: var(--dark-brown);
   margin-bottom: 0.25rem;
 }
 
 .reception-city {
-  font-family: var(--font-serif);
+  font-family: var(--font-headings);
   font-size: 1rem;
   font-style: italic;
-  color: var(--text-muted);
+  color: var(--muted-brown);
   margin-bottom: 1.4rem;
 }
 
-.wine-pill-btn {
+.vintage-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.72rem 2.2rem;
   border-radius: 999px;
-  background: var(--wine-rich);
+  background: var(--burgundy);
   color: #FFFFFF;
   font-family: var(--font-sans);
   font-size: 0.74rem;
@@ -359,50 +435,36 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(84, 23, 35, 0.3);
+  box-shadow: 0 4px 14px rgba(128, 27, 32, 0.3);
   transition: all 300ms var(--ease-luxury);
 }
 
-.wine-pill-btn:hover {
-  background: var(--wine-accent);
+.vintage-pill-btn:hover {
+  background: #631216;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(84, 23, 35, 0.45);
-}
-
-/* Diamond Divider */
-.editorial-section-divider {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 2.2rem auto;
-}
-
-.divider-diamond {
-  color: var(--gold-accent);
-  font-size: 0.85rem;
+  box-shadow: 0 6px 18px rgba(128, 27, 32, 0.45);
 }
 
 /* --------------------------------------------------------------------------
-   4. ITINERARIO DE ACTIVIDADES (Vertical Alternating Timeline)
+   4. ITINERARIO DE ACTIVIDADES (Vertical Milestone Timeline)
    -------------------------------------------------------------------------- */
-.itinerary-section {
+.itinerary-wrapper {
   max-width: 420px;
-  margin: 0 auto 3rem;
+  margin: 0 auto;
 }
 
-.itinerary-main-heading {
-  font-family: var(--font-cinzel);
+.section-serif-heading {
+  font-family: var(--font-headings);
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: 0.18em;
-  color: var(--wine-dark);
+  color: var(--burgundy);
   margin-bottom: 2.6rem;
   position: relative;
   display: inline-block;
 }
 
-.itinerary-main-heading::after {
+.section-serif-heading::after {
   content: '';
   position: absolute;
   left: 20%;
@@ -413,23 +475,22 @@
   opacity: 0.6;
 }
 
-.vertical-timeline-tree {
+.vertical-milestone-tree {
   position: relative;
   padding: 1rem 0;
 }
 
-/* Center timeline line */
-.timeline-center-axis {
+.timeline-spine {
   position: absolute;
   top: 15px;
   bottom: 15px;
   left: 50%;
   width: 2px;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, rgba(84, 23, 35, 0.15) 0%, rgba(84, 23, 35, 0.45) 50%, rgba(84, 23, 35, 0.15) 100%);
+  background: linear-gradient(180deg, rgba(128, 27, 32, 0.15) 0%, rgba(128, 27, 32, 0.45) 50%, rgba(128, 27, 32, 0.15) 100%);
 }
 
-.timeline-branch-row {
+.timeline-row {
   position: relative;
   display: flex;
   align-items: center;
@@ -437,18 +498,17 @@
   width: 100%;
 }
 
-.timeline-branch-row.branch-left {
+.timeline-row.row-left {
   justify-content: flex-start;
   padding-right: 50%;
 }
 
-.timeline-branch-row.branch-right {
+.timeline-row.row-right {
   justify-content: flex-end;
   padding-left: 50%;
 }
 
-/* Center node circle */
-.timeline-center-node {
+.timeline-node {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -456,30 +516,30 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--wine-rich);
+  background: var(--burgundy);
   border: 2px solid #FFFFFF;
-  box-shadow: 0 0 0 1px rgba(84, 23, 35, 0.4);
+  box-shadow: 0 0 0 1px rgba(128, 27, 32, 0.4);
   z-index: 2;
 }
 
-.branch-content-box {
+.timeline-block {
   display: flex;
   align-items: center;
   gap: 0.85rem;
 }
 
-.branch-left .branch-content-box {
+.row-left .timeline-block {
   flex-direction: row-reverse;
   text-align: right;
   margin-right: 1.4rem;
 }
 
-.branch-right .branch-content-box {
+.row-right .timeline-block {
   text-align: left;
   margin-left: 1.4rem;
 }
 
-.branch-icon-wrap {
+.timeline-icon-bubble {
   width: 38px;
   height: 38px;
   flex-shrink: 0;
@@ -488,7 +548,7 @@
   justify-content: center;
   background: #FFFFFF;
   border-radius: 50%;
-  box-shadow: 0 2px 8px rgba(50, 12, 19, 0.08);
+  box-shadow: 0 2px 8px rgba(87, 58, 54, 0.08);
   padding: 5px;
 }
 
@@ -497,191 +557,169 @@
   height: 100%;
 }
 
-.branch-text-wrap {
+.timeline-details {
   display: flex;
   flex-direction: column;
 }
 
-.branch-time {
-  font-family: var(--font-display);
+.timeline-time {
+  font-family: var(--font-headings);
   font-size: 0.94rem;
   font-style: italic;
-  color: var(--wine-accent);
+  color: var(--burgundy);
   line-height: 1.2;
 }
 
-.branch-title {
-  font-family: var(--font-cinzel);
+.timeline-title {
+  font-family: var(--font-headings);
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--wine-dark);
+  color: var(--burgundy);
   line-height: 1.2;
 }
 
-.branch-subtitle {
+.timeline-sub {
   font-family: var(--font-sans);
   font-size: 0.68rem;
-  color: var(--text-muted);
+  color: var(--muted-brown);
 }
 
 /* --------------------------------------------------------------------------
-   5. CÓDIGO DE VESTIMENTA (Attire Section)
+   5. CÓDIGO DE VESTIMENTA (Attire Card)
    -------------------------------------------------------------------------- */
-.dresscode-section {
-  max-width: 360px;
-  margin: 0 auto 3rem;
-  padding: 2.2rem 1.6rem;
-  background: #FFFFFF;
-  border-radius: 10px;
-  border: 1px solid var(--cream-border);
-  box-shadow: 0 8px 24px rgba(50, 12, 19, 0.04);
+.dresscode-card {
+  text-align: center;
 }
 
-.dresscode-heading {
-  font-family: var(--font-cinzel);
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--wine-dark);
-  margin-bottom: 0.35rem;
-}
-
-.dresscode-style {
-  font-family: var(--font-serif);
+.dresscode-type {
+  font-family: var(--font-headings);
   font-size: 1.05rem;
   font-style: italic;
-  color: var(--wine-accent);
-  margin-bottom: 1.3rem;
+  color: var(--burgundy);
+  margin-bottom: 1.2rem;
 }
 
 .dresscode-illustration {
   width: 85px;
-  margin: 0 auto 1.3rem;
+  margin: 0 auto 1.2rem;
 }
 
-.attire-couple-svg {
+.attire-svg {
   width: 100%;
   height: auto;
   display: block;
 }
 
 .dresscode-note {
-  font-family: var(--font-serif);
-  font-size: 0.95rem;
-  font-style: italic;
-  line-height: 1.6;
-  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--muted-brown);
 }
 
 /* --------------------------------------------------------------------------
-   6. RSVP FORM & FOOTER
+   6. RSVP FORM & MONOGRAM FOOTER
    -------------------------------------------------------------------------- */
-.editorial-rsvp-box {
-  max-width: 380px;
-  margin: 0 auto 3rem;
-  padding: 2.4rem 1.75rem;
-  background: #FFFFFF;
-  border: 1px solid var(--cream-border);
-  border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(50, 12, 19, 0.06);
+.rsvp-card {
+  text-align: center;
 }
 
-.rsvp-badge {
-  font-family: var(--font-cinzel);
-  font-size: 0.72rem;
+.rsvp-eyebrow {
+  font-family: var(--font-headings);
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: var(--wine-accent);
+  color: var(--burgundy);
 }
 
-.rsvp-title {
-  font-family: var(--font-serif);
-  font-size: 1.8rem;
+.rsvp-main-title {
+  font-family: var(--font-headings);
+  font-size: 1.9rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--wine-dark);
+  letter-spacing: 0.14em;
+  color: var(--burgundy);
   margin: 0.3rem 0;
 }
 
-.rsvp-subtitle {
-  font-family: var(--font-serif);
+.rsvp-deadline {
+  font-family: var(--font-headings);
   font-size: 0.98rem;
   font-style: italic;
-  color: var(--text-muted);
+  color: var(--muted-brown);
   margin-bottom: 1.6rem;
 }
 
-.editorial-rsvp-form {
+.vintage-rsvp-form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.editorial-input,
-.editorial-select,
-.editorial-textarea {
+.vintage-input,
+.vintage-select,
+.vintage-textarea {
   width: 100%;
   padding: 0.85rem 1rem;
   border-radius: 6px;
   border: 1px solid var(--cream-border);
-  background: var(--cream-subtle);
-  font-family: var(--font-sans);
-  font-size: 0.88rem;
-  color: var(--text-dark);
+  background: var(--cream-bg);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  color: var(--dark-brown);
   transition: border-color 300ms ease, background 300ms ease;
 }
 
-.editorial-input:focus,
-.editorial-select:focus,
-.editorial-textarea:focus {
-  border-color: var(--wine-accent);
+.vintage-input:focus,
+.vintage-select:focus,
+.vintage-textarea:focus {
+  border-color: var(--burgundy);
   background: #FFFFFF;
   outline: none;
 }
 
-.editorial-textarea {
+.vintage-textarea {
   min-height: 90px;
   resize: vertical;
 }
 
-.editorial-toggle-group {
+.vintage-toggle-group {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.6rem;
 }
 
-.editorial-toggle-btn {
+.vintage-toggle-btn {
   padding: 0.75rem;
   border-radius: 6px;
   border: 1px solid var(--cream-border);
-  background: var(--cream-subtle);
+  background: var(--cream-bg);
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--muted-brown);
   cursor: pointer;
   transition: all 300ms ease;
 }
 
-.editorial-toggle-btn.is-active {
-  background: var(--wine-rich);
-  border-color: var(--wine-rich);
+.vintage-toggle-btn.is-active {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
   color: #FFFFFF;
 }
 
-.editorial-form-row {
+.vintage-form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.6rem;
 }
 
-.wine-submit-btn {
+.vintage-submit-btn {
   padding: 0.88rem 1.6rem;
   border-radius: 999px;
   border: none;
-  background: var(--wine-rich);
+  background: var(--burgundy);
   color: #FFFFFF;
   font-family: var(--font-sans);
   font-size: 0.78rem;
@@ -689,42 +727,42 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(84, 23, 35, 0.3);
+  box-shadow: 0 4px 16px rgba(128, 27, 32, 0.3);
   transition: all 300ms ease;
   margin-top: 0.5rem;
 }
 
-.wine-submit-btn:hover {
-  background: var(--wine-accent);
+.vintage-submit-btn:hover {
+  background: #631216;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(84, 23, 35, 0.45);
+  box-shadow: 0 6px 20px rgba(128, 27, 32, 0.45);
 }
 
-.rsvp-success-message {
+.rsvp-success-box {
   padding: 1.2rem 0.5rem;
 }
 
-.success-title {
-  font-family: var(--font-serif);
+.success-greeting {
+  font-family: var(--font-headings);
   font-size: 1.6rem;
-  color: var(--wine-dark);
+  color: var(--burgundy);
   margin-bottom: 0.6rem;
 }
 
-.success-body {
-  font-family: var(--font-sans);
+.success-message {
+  font-family: var(--font-body);
   font-size: 0.88rem;
   line-height: 1.7;
-  color: var(--text-muted);
+  color: var(--muted-brown);
   margin-bottom: 1.4rem;
 }
 
-.wine-outline-btn {
+.vintage-outline-btn {
   padding: 0.68rem 1.6rem;
   border-radius: 999px;
-  border: 1px solid var(--wine-rich);
+  border: 1px solid var(--burgundy);
   background: transparent;
-  color: var(--wine-rich);
+  color: var(--burgundy);
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
@@ -734,32 +772,36 @@
   transition: all 300ms ease;
 }
 
-.wine-outline-btn:hover {
-  background: var(--wine-light);
+.vintage-outline-btn:hover {
+  background: var(--burgundy-light);
   transform: translateY(-1px);
 }
 
-/* Editorial Footer */
-.editorial-footer {
-  padding-top: 1.5rem;
+/* Vintage Footer */
+.vintage-footer {
+  padding-top: 2rem;
+  margin-top: 1.5rem;
   border-top: 1px solid var(--cream-border);
+  text-align: center;
 }
 
-.editorial-monogram {
-  font-family: var(--font-serif);
-  font-size: 2.3rem;
-  color: var(--wine-dark);
+.vintage-monogram {
+  font-family: var(--font-names);
+  font-size: 3rem;
+  color: var(--burgundy);
   margin-bottom: 0.3rem;
+  line-height: 1;
 }
 
-.editorial-monogram span {
-  font-weight: 400;
+.monogram-amp {
+  font-size: 0.9em;
+  color: var(--gold-accent);
 }
 
-.footer-date {
-  font-family: var(--font-serif);
+.footer-date-text {
+  font-family: var(--font-headings);
   font-size: 1rem;
   font-style: italic;
-  color: var(--text-muted);
+  color: var(--muted-brown);
   margin-bottom: 1.2rem;
 }

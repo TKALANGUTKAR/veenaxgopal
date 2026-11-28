@@ -1,10 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   CalendarPlus,
   Check,
   Clock,
-  Copy,
-  Download,
   ExternalLink,
   Heart,
   MapPin,
@@ -17,7 +15,7 @@ import '../styles/invitation.css';
 // Wedding date target: Sunday, February 14, 2027
 const WEDDING_DATE = new Date('2027-02-14T10:30:00+05:30').getTime();
 
-// Exact Itinerary Steps (Alternating Left & Right like the reference image)
+// Exact Itinerary Milestones
 const ITINERARY_STEPS = [
   {
     time: '10:30',
@@ -26,11 +24,10 @@ const ITINERARY_STEPS = [
     side: 'right',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
-        {/* Mandapam / Altar Arch Icon */}
-        <path d="M8 32 L8 16 L20 8 L32 16 L32 32" stroke="#581B26" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M4 32 L36 32" stroke="#581B26" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M14 32 L14 20 L26 20 L26 32" stroke="#581B26" strokeWidth="1.6" />
-        <circle cx="20" cy="14" r="2" fill="#581B26" />
+        <path d="M8 32 L8 16 L20 8 L32 16 L32 32" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M4 32 L36 32" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M14 32 L14 20 L26 20 L26 32" stroke="#801B20" strokeWidth="1.6" />
+        <circle cx="20" cy="14" r="2" fill="#801B20" />
       </svg>
     ),
   },
@@ -41,11 +38,10 @@ const ITINERARY_STEPS = [
     side: 'left',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
-        {/* Welcome Floral Arch / Gate Icon */}
-        <path d="M8 32 C8 18, 14 12, 20 12 C26 12, 32 18, 32 32" stroke="#581B26" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M6 32 L34 32" stroke="#581B26" strokeWidth="1.8" strokeLinecap="round" />
-        <circle cx="20" cy="8" r="2" fill="#581B26" />
-        <path d="M12 20 C16 18, 24 18, 28 20" stroke="#581B26" strokeWidth="1.2" strokeLinecap="round" />
+        <path d="M8 32 C8 18, 14 12, 20 12 C26 12, 32 18, 32 32" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M6 32 L34 32" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="20" cy="8" r="2" fill="#801B20" />
+        <path d="M12 20 C16 18, 24 18, 28 20" stroke="#801B20" strokeWidth="1.2" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -56,10 +52,9 @@ const ITINERARY_STEPS = [
     side: 'right',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
-        {/* Toasting Glasses Icon */}
-        <path d="M14 10 L19 20 L19 28 M16 28 L22 28" stroke="#581B26" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M26 10 L21 20 L21 28 M18 28 L24 28" stroke="#581B26" strokeWidth="1.8" strokeLinecap="round" />
-        <circle cx="20" cy="14" r="1.5" fill="#581B26" />
+        <path d="M14 10 L19 20 L19 28 M16 28 L22 28" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M26 10 L21 20 L21 28 M18 28 L24 28" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="20" cy="14" r="1.5" fill="#801B20" />
       </svg>
     ),
   },
@@ -70,96 +65,137 @@ const ITINERARY_STEPS = [
     side: 'left',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
-        {/* Dining Banquet Plate & Cloche */}
-        <path d="M8 26 C8 26, 12 16, 20 16 C28 16, 32 26, 32 26" stroke="#581B26" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M6 26 L34 26" stroke="#581B26" strokeWidth="1.8" strokeLinecap="round" />
-        <circle cx="20" cy="13" r="2" fill="#581B26" />
+        <path d="M8 26 C8 26, 12 16, 20 16 C28 16, 32 26, 32 26" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M6 26 L34 26" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="20" cy="13" r="2" fill="#801B20" />
       </svg>
     ),
   },
   {
     time: '18:30',
-    title: 'EL VALS',
-    subtitle: 'First Couple Dance',
+    title: 'FIESTA',
+    subtitle: 'Music & Celebration',
     side: 'right',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
-        {/* Dancing Couple Silhouette Icon */}
-        <circle cx="16" cy="12" r="2.5" fill="#581B26" />
-        <circle cx="24" cy="10" r="2.5" fill="#581B26" />
-        <path d="M16 15 C13 22, 10 32, 10 32 L22 32 C22 28, 20 22, 16 15 Z" fill="#581B26" />
-        <path d="M24 13 L24 32" stroke="#581B26" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M16 28 C16 28, 12 18, 20 12 C28 18, 24 28, 24 28" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M12 32 L28 32" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M20 12 L20 6" stroke="#801B20" strokeWidth="1.6" />
+        <circle cx="20" cy="6" r="2" fill="#801B20" />
+        <path d="M10 18 L6 16 M30 18 L34 16" stroke="#801B20" strokeWidth="1.4" strokeLinecap="round" />
       </svg>
     ),
   },
   {
-    time: '21:00',
-    title: 'HORA LOCA',
-    subtitle: 'Sangeet & DJ Night',
+    time: '22:00',
+    title: 'FIN',
+    subtitle: 'Farewell Blessing',
     side: 'left',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
-        {/* Musical Celebration Mask / Disc Icon */}
-        <circle cx="20" cy="20" r="10" stroke="#581B26" strokeWidth="1.8" />
-        <circle cx="20" cy="20" r="3" fill="#581B26" />
-        <path d="M28 14 L32 10 M32 10 L34 14" stroke="#581B26" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    time: '23:30',
-    title: 'FIN',
-    subtitle: 'Warm Send-Off',
-    side: 'right',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
-        {/* Clock Fin Icon */}
-        <circle cx="20" cy="20" r="11" stroke="#581B26" strokeWidth="1.8" />
-        <path d="M20 14 L20 20 L24 22" stroke="#581B26" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="20" cy="20" r="12" stroke="#801B20" strokeWidth="1.8" />
+        <path d="M20 13 L20 20 L24 24" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
     ),
   },
 ];
 
-function padTwo(num) {
-  return String(Math.max(0, num)).padStart(2, '0');
-}
-
 function getTimeRemaining() {
-  const diff = Math.max(0, WEDDING_DATE - Date.now());
-  return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((diff / (1000 * 60)) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-  };
+  const total = Math.max(0, WEDDING_DATE - Date.now());
+  const seconds = Math.floor((total / 1000) % 60);
+  const minutes = Math.floor((total / 1000 / 60) % 60);
+  const hours = Math.floor((total / (1000 * 60 * 60)) % 24);
+  const days = Math.floor(total / (1000 * 60 * 60 * 24));
+  return { total, days, hours, minutes, seconds };
 }
 
-// Watercolor Botanical Garland Header & Divider
-function BotanicalGarland({ className = '' }) {
+function padTwo(num) {
+  return String(num).padStart(2, '0');
+}
+
+/**
+ * Botanical Watercolor Flower & Leaf Illustration (White flowers, Sage Green leaves)
+ */
+export function BotanicalWatercolorGarland() {
   return (
-    <svg viewBox="0 0 400 70" fill="none" className={`botanical-garland-svg ${className}`} aria-hidden="true">
-      {/* Central rose and olive sprigs */}
-      <path d="M80 35 C140 20, 260 20, 320 35" stroke="#7E8B73" strokeWidth="1.2" strokeLinecap="round" />
-      <path d="M120 38 C170 30, 230 30, 280 38" stroke="#A85764" strokeWidth="0.9" strokeLinecap="round" />
-      {/* Leaves */}
+    <svg viewBox="0 0 400 70" fill="none" className="botanical-watercolor-svg" aria-hidden="true">
+      {/* Delicate sage green vines */}
+      <path
+        d="M20 38 Q100 20, 200 35 T380 32"
+        stroke="#899477"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        fill="none"
+        opacity="0.85"
+      />
+      <path
+        d="M50 36 Q130 46, 210 32 T350 38"
+        stroke="#A2AD91"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+        fill="none"
+        opacity="0.7"
+      />
+
+      {/* Sage green botanical leaves */}
       {[
-        { x: 100, y: 32, r: -30, c: '#8D9B82' },
-        { x: 130, y: 26, r: 25, c: '#7A886F' },
-        { x: 160, y: 22, r: -20, c: '#8D9B82' },
-        { x: 240, y: 22, r: 20, c: '#8D9B82' },
-        { x: 270, y: 26, r: -25, c: '#7A886F' },
-        { x: 300, y: 32, r: 30, c: '#8D9B82' },
-      ].map((l, i) => (
-        <ellipse key={i} cx={l.x} cy={l.y} rx="9" ry="4" fill={l.c} transform={`rotate(${l.r} ${l.x} ${l.y})`} opacity="0.8" />
+        { x: 60, y: 32, r: -35, s: 1.1 },
+        { x: 90, y: 24, r: 25, s: 0.9 },
+        { x: 120, y: 36, r: -40, s: 1.0 },
+        { x: 155, y: 22, r: 20, s: 1.15 },
+        { x: 245, y: 22, r: -20, s: 1.15 },
+        { x: 280, y: 36, r: 40, s: 1.0 },
+        { x: 310, y: 24, r: -25, s: 0.9 },
+        { x: 340, y: 32, r: 35, s: 1.1 },
+      ].map((leaf, i) => (
+        <g key={i} transform={`translate(${leaf.x}, ${leaf.y}) rotate(${leaf.r}) scale(${leaf.s})`}>
+          <path
+            d="M0 0 C6 -8, 16 -6, 22 0 C16 6, 6 8, 0 0 Z"
+            fill="#899477"
+            opacity="0.8"
+          />
+          <path d="M0 0 L18 0" stroke="#FAF7F2" strokeWidth="0.6" strokeLinecap="round" opacity="0.7" />
+        </g>
       ))}
-      {/* Soft watercolor flowers */}
-      <circle cx="200" cy="28" r="8" fill="#872E40" opacity="0.85" />
-      <circle cx="200" cy="28" r="4" fill="#C56D7C" opacity="0.9" />
-      <circle cx="175" cy="30" r="6" fill="#C5A059" opacity="0.8" />
-      <circle cx="225" cy="30" r="6" fill="#C5A059" opacity="0.8" />
-      <circle cx="150" cy="34" r="5" fill="#9C3A4D" opacity="0.75" />
-      <circle cx="250" cy="34" r="5" fill="#9C3A4D" opacity="0.75" />
+
+      {/* Soft White Watercolor Blossoms with Gold / Wine Stamen */}
+      {[
+        { cx: 200, cy: 35, r: 9, f: '#FFFFFF' },
+        { cx: 168, cy: 30, r: 7, f: '#FAF7F2' },
+        { cx: 232, cy: 30, r: 7, f: '#FAF7F2' },
+        { cx: 135, cy: 38, r: 5.5, f: '#FFFFFF' },
+        { cx: 265, cy: 38, r: 5.5, f: '#FFFFFF' },
+      ].map((flower, i) => (
+        <g key={i}>
+          <circle cx={flower.cx} cy={flower.cy} r={flower.r} fill={flower.f} opacity="0.95" />
+          <circle cx={flower.cx} cy={flower.cy} r={flower.r * 0.4} fill="#C5A059" opacity="0.8" />
+          <circle cx={flower.cx} cy={flower.cy} r={flower.r * 0.2} fill="#801B20" opacity="0.9" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * Botanical Corner Cluster (Leaves & White Flowers on Left Side)
+ */
+export function BotanicalSideCluster() {
+  return (
+    <svg viewBox="0 0 120 120" fill="none" className="botanical-side-cluster-svg" aria-hidden="true">
+      {/* Curving branch */}
+      <path d="M10 110 C20 70, 45 40, 95 20" stroke="#899477" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M25 85 C38 60, 60 50, 85 45" stroke="#A2AD91" strokeWidth="1.2" strokeLinecap="round" />
+      
+      {/* Sage leaves */}
+      <path d="M40 70 C48 55, 62 58, 66 72 C55 76, 45 78, 40 70 Z" fill="#899477" opacity="0.85" />
+      <path d="M65 42 C72 28, 86 32, 90 46 C80 50, 70 50, 65 42 Z" fill="#A2AD91" opacity="0.8" />
+      <path d="M25 50 C28 35, 42 38, 45 52 C35 56, 28 56, 25 50 Z" fill="#899477" opacity="0.75" />
+
+      {/* White watercolor blossom */}
+      <circle cx="50" cy="55" r="9" fill="#FFFFFF" opacity="0.95" />
+      <circle cx="50" cy="55" r="3.5" fill="#C5A059" opacity="0.85" />
+      <circle cx="75" cy="35" r="7" fill="#FFFFFF" opacity="0.9" />
+      <circle cx="75" cy="35" r="2.5" fill="#801B20" opacity="0.8" />
     </svg>
   );
 }
@@ -202,134 +238,194 @@ export function InvitationPage({ onReplayEnvelope }) {
   return (
     <main className="editorial-invite-container">
       {/* ====================================================================
-          1. TOP BURGUNDY / WINE HEADER (Exact design like reference image)
+          1. TOP BURGUNDY / WINE SECTION WITH TORN PAPER COLLAGE EFFECT
           ==================================================================== */}
-      <header className="wine-hero-header">
-        <div className="wine-header-content">
-          <p className="wine-sacred-om">॥ श्री गणेशाय नमः ॥</p>
+      <header className="vintage-wine-header">
+        <div className="wine-header-inner">
+          <p className="sacred-heading">॥ श्री गणेशाय नमः ॥</p>
 
-          {/* Month & Date Badge */}
-          <div className="wine-date-badge">
-            <span className="badge-month">FEBRERO</span>
-            <div className="badge-day-row">
-              <span className="badge-day-text">DOMINGO</span>
-              <span className="badge-day-number font-serif">14</span>
-              <span className="badge-year-text">2027</span>
-            </div>
+          {/* Heading - NOS CASAMOS / WEDDING ANNOUNCEMENT */}
+          <div className="heading-eyebrow">
+            <span>NOS CASAMOS</span>
           </div>
 
-          <h1 className="wine-couple-title font-serif">
-            Veena <em>&amp;</em> Gopal
+          {/* Large Burgundy / Gold Calligraphy Names */}
+          <h1 className="calligraphy-couple-names">
+            Veena <span className="calligraphy-ampersand">&amp;</span> Gopal
           </h1>
 
-          <div className="wine-divider-line" />
-
-          {/* FALTAN / Live Countdown */}
-          <div className="wine-countdown-wrap">
-            <span className="faltan-label">FALTAN</span>
-            <div className="wine-countdown-numbers font-serif">
-              <span className="countdown-digit">{padTwo(countdown.days)}</span>
-              <span className="countdown-colon">:</span>
-              <span className="countdown-digit">{padTwo(countdown.hours)}</span>
-              <span className="countdown-colon">:</span>
-              <span className="countdown-digit">{padTwo(countdown.minutes)}</span>
-              <span className="countdown-colon">:</span>
-              <span className="countdown-digit">{padTwo(countdown.seconds)}</span>
-            </div>
-            <div className="wine-countdown-labels">
-              <span>Días</span>
-              <span>Horas</span>
-              <span>Min</span>
-              <span>Seg</span>
+          {/* Date Badge: Uppercase serif with generous letter spacing */}
+          <div className="vintage-date-row">
+            <span className="date-month">FEBRERO</span>
+            <div className="date-center">
+              <span className="date-day-text">DOMINGO</span>
+              <span className="date-number">14</span>
+              <span className="date-year">2027</span>
             </div>
           </div>
+
+          {/* Decorative Separator: Thin horizontal line with small heart */}
+          <div className="heart-divider">
+            <span className="divider-line" />
+            <Heart size={14} className="divider-heart-icon" fill="currentColor" />
+            <span className="divider-line" />
+          </div>
+
+          {/* Countdown Section (FALTAN) in 4 Columns */}
+          <div className="vintage-countdown-box">
+            <span className="countdown-eyebrow">FALTAN</span>
+            <div className="countdown-grid">
+              <div className="countdown-col">
+                <span className="countdown-value">{padTwo(countdown.days)}</span>
+                <span className="countdown-tag">DÍAS</span>
+              </div>
+              <span className="countdown-separator">:</span>
+              <div className="countdown-col">
+                <span className="countdown-value">{padTwo(countdown.hours)}</span>
+                <span className="countdown-tag">HORAS</span>
+              </div>
+              <span className="countdown-separator">:</span>
+              <div className="countdown-col">
+                <span className="countdown-value">{padTwo(countdown.minutes)}</span>
+                <span className="countdown-tag">MIN</span>
+              </div>
+              <span className="countdown-separator">:</span>
+              <div className="countdown-col">
+                <span className="countdown-value">{padTwo(countdown.seconds)}</span>
+                <span className="countdown-tag">SEG</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Realistic Torn Paper Bottom Edge */}
+        <div className="torn-edge-bottom" aria-hidden="true">
+          <svg viewBox="0 0 1200 40" preserveAspectRatio="none" className="torn-edge-svg">
+            <path
+              d="M0 0 L0 18 Q50 34, 100 16 T200 28 T300 12 T400 32 T500 18 T600 36 T700 14 T800 30 T900 16 T1000 34 T1100 18 T1200 28 L1200 0 Z"
+              fill="#801B20"
+            />
+            {/* Torn paper fiber edge highlight */}
+            <path
+              d="M0 18 Q50 34, 100 16 T200 28 T300 12 T400 32 T500 18 T600 36 T700 14 T800 30 T900 16 T1000 34 T1100 18 T1200 28"
+              stroke="rgba(245, 240, 231, 0.4)"
+              strokeWidth="1.5"
+              fill="none"
+            />
+          </svg>
         </div>
       </header>
 
       {/* ====================================================================
-          2. CREAM BODY SECTION (Exact botanical frame, photo, reception)
+          2. CREAM BODY SECTION (Warm Ivory #F5F0E7, B&W Photo, Sage Florals)
           ==================================================================== */}
-      <section className="cream-body-content">
-        {/* Top Watercolor Floral Garland */}
-        <div className="garland-wrap">
-          <BotanicalGarland />
+      <section className="warm-cream-body">
+        {/* White botanical flowers and sage greenery placed on the left side */}
+        <div className="botanical-left-flourish">
+          <BotanicalSideCluster />
         </div>
 
-        {/* Framed Couple Portrait (Centered, exactly like reference) */}
-        <div className="editorial-portrait-frame">
-          <img
-            src={couplePortrait}
-            alt="Veena and Gopal smiling together"
-            className="editorial-couple-photo"
-          />
+        {/* Top Botanical Watercolor Garland */}
+        <div className="garland-container">
+          <BotanicalWatercolorGarland />
         </div>
 
-        {/* Welcome Quote */}
-        <div className="editorial-welcome-quote">
-          <p className="font-serif quote-text">
+        {/* Black and White Couple Photograph with Irregular Torn Paper Collage Effect */}
+        <div className="torn-photo-wrapper">
+          <div className="torn-photo-paper-shadow">
+            <div className="torn-photo-container">
+              {/* Torn photo top jagged edge */}
+              <div className="photo-torn-top" aria-hidden="true" />
+              
+              <img
+                src={couplePortrait}
+                alt="Veena and Gopal smiling together"
+                className="vintage-bw-photo"
+              />
+
+              {/* Torn photo bottom jagged edge */}
+              <div className="photo-torn-bottom" aria-hidden="true" />
+            </div>
+          </div>
+          <p className="photo-caption">Veena &amp; Gopal &bull; Forever &amp; Always</p>
+        </div>
+
+        {/* Romantic Editorial Message */}
+        <div className="romantic-message-card">
+          <p className="message-quote">
             &ldquo;Dos corazones, un comienzo silencioso y una promesa para siempre.&rdquo;
           </p>
-          <p className="quote-sub">
+          <p className="message-sub">
             Acompañados de nuestras familias, tenemos el honor de invitarte a celebrar nuestra boda.
           </p>
         </div>
 
+        {/* Decorative Separator: Thin horizontal line with heart */}
+        <div className="heart-divider cream-theme">
+          <span className="divider-line" />
+          <Heart size={13} className="divider-heart-icon" fill="currentColor" />
+          <span className="divider-line" />
+        </div>
+
         {/* ====================================================================
-            3. FEATURED EVENT CARD (17:00 hrs. RECEPCIÓN / SALÓN VENDIMIA)
+            3. FEATURED RECEPTION CARD (Taj West End)
             ==================================================================== */}
-        <div className="featured-reception-card">
-          <div className="reception-glasses-icon">
+        <div className="vintage-card featured-reception">
+          <div className="reception-icon-wrap">
             <svg viewBox="0 0 36 36" fill="none" className="toast-svg">
-              <path d="M12 8 L17 19 L17 28 M14 28 L20 28" stroke="#581B26" strokeWidth="1.8" strokeLinecap="round" />
-              <path d="M24 8 L19 19 L19 28 M16 28 L22 28" stroke="#581B26" strokeWidth="1.8" strokeLinecap="round" />
-              <circle cx="18" cy="12" r="1.5" fill="#581B26" />
+              <path d="M12 8 L17 19 L17 28 M14 28 L20 28" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M24 8 L19 19 L19 28 M16 28 L22 28" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+              <circle cx="18" cy="12" r="1.5" fill="#801B20" />
             </svg>
           </div>
 
-          <span className="reception-time font-serif">10:30 hrs.</span>
-          <h2 className="reception-title font-serif">MUHURTHAM &amp; RECEPCIÓN</h2>
+          <span className="reception-time">10:30 hrs.</span>
+          <h2 className="reception-title">MUHURTHAM &amp; RECEPCIÓN</h2>
           <p className="reception-venue">THE HERITAGE LAWN &bull; TAJ WEST END</p>
-          <p className="reception-city font-serif">Bengaluru, Karnataka</p>
+          <p className="reception-city">Bengaluru, Karnataka</p>
 
           <a
             href="https://www.google.com/maps/search/?api=1&query=Taj+West+End+Bengaluru"
             target="_blank"
             rel="noopener noreferrer"
-            className="wine-pill-btn"
+            className="vintage-pill-btn"
           >
             Ver ubicación
           </a>
         </div>
 
-        <div className="editorial-section-divider">
-          <span className="divider-diamond">✦</span>
+        {/* Decorative Separator */}
+        <div className="heart-divider cream-theme">
+          <span className="divider-line" />
+          <Heart size={13} className="divider-heart-icon" fill="currentColor" />
+          <span className="divider-line" />
         </div>
 
         {/* ====================================================================
-            4. ITINERARIO DE ACTIVIDADES (Vertical Alternating Steps)
+            4. ITINERARIO DE ACTIVIDADES (Vertical Milestone Timeline)
             ==================================================================== */}
-        <div className="itinerary-section">
-          <h3 className="itinerary-main-heading font-serif">ITINERARIO DE ACTIVIDADES</h3>
+        <div className="itinerary-wrapper">
+          <h3 className="section-serif-heading">ITINERARIO DE ACTIVIDADES</h3>
 
-          <div className="vertical-timeline-tree">
-            {/* Center Vertical Axis */}
-            <div className="timeline-center-axis" />
+          <div className="vertical-milestone-tree">
+            {/* Center vertical trunk */}
+            <div className="timeline-spine" />
 
             {ITINERARY_STEPS.map((step, idx) => (
               <div
                 key={idx}
-                className={`timeline-branch-row ${step.side === 'left' ? 'branch-left' : 'branch-right'}`}
+                className={`timeline-row ${step.side === 'left' ? 'row-left' : 'row-right'}`}
               >
-                {/* Node on center line */}
-                <div className="timeline-center-node" />
+                {/* Center marker node */}
+                <div className="timeline-node" />
 
-                {/* Content Box */}
-                <div className="branch-content-box">
-                  <div className="branch-icon-wrap">{step.icon}</div>
-                  <div className="branch-text-wrap">
-                    <span className="branch-time font-serif">{step.time}</span>
-                    <strong className="branch-title font-serif">{step.title}</strong>
-                    <span className="branch-subtitle">{step.subtitle}</span>
+                {/* Content block */}
+                <div className="timeline-block">
+                  <div className="timeline-icon-bubble">{step.icon}</div>
+                  <div className="timeline-details">
+                    <span className="timeline-time">{step.time}</span>
+                    <strong className="timeline-title">{step.title}</strong>
+                    <span className="timeline-sub">{step.subtitle}</span>
                   </div>
                 </div>
               </div>
@@ -337,76 +433,77 @@ export function InvitationPage({ onReplayEnvelope }) {
           </div>
         </div>
 
-        <div className="editorial-section-divider">
-          <span className="divider-diamond">✦</span>
+        {/* Decorative Separator */}
+        <div className="heart-divider cream-theme">
+          <span className="divider-line" />
+          <Heart size={13} className="divider-heart-icon" fill="currentColor" />
+          <span className="divider-line" />
         </div>
 
         {/* ====================================================================
-            5. CÓDIGO DE VESTIMENTA (Formal / Attire Card)
+            5. CÓDIGO DE VESTIMENTA (Attire Card)
             ==================================================================== */}
-        <div className="dresscode-section">
-          <h3 className="dresscode-heading font-serif">CÓDIGO DE VESTIMENTA</h3>
-          <p className="dresscode-style font-serif">Formal &bull; Pastels &amp; Traditional Silks</p>
+        <div className="vintage-card dresscode-card">
+          <h3 className="section-serif-heading">CÓDIGO DE VESTIMENTA</h3>
+          <p className="dresscode-type">Formal &bull; Pasteles y Sedas Tradicionales</p>
 
           {/* Minimalist Couple Silhouette Illustration */}
           <div className="dresscode-illustration">
-            <svg viewBox="0 0 100 120" fill="none" className="attire-couple-svg">
-              {/* Groom in tuxedo */}
+            <svg viewBox="0 0 100 120" fill="none" className="attire-svg">
               <g transform="translate(18, 10)">
-                <circle cx="16" cy="14" r="8" fill="#2B161B" />
-                <path d="M6 30 L26 30 L24 95 L8 95 Z" fill="#2B161B" />
+                <circle cx="16" cy="14" r="8" fill="#573A36" />
+                <path d="M6 30 L26 30 L24 95 L8 95 Z" fill="#573A36" />
                 <polygon points="16,30 13,50 19,50" fill="#FFFFFF" />
-                <polygon points="16,34 14,37 18,37" fill="#872E40" />
+                <polygon points="16,34 14,37 18,37" fill="#801B20" />
               </g>
-              {/* Bride in elegant gown */}
               <g transform="translate(48, 10)">
-                <circle cx="18" cy="14" r="8" fill="#2B161B" />
-                <path d="M12 28 C12 28, 8 50, 0 95 L36 95 C28 50, 24 28, 24 28 Z" fill="#2B161B" />
+                <circle cx="18" cy="14" r="8" fill="#573A36" />
+                <path d="M12 28 C12 28, 8 50, 0 95 L36 95 C28 50, 24 28, 24 28 Z" fill="#573A36" />
                 <circle cx="18" cy="28" r="3" fill="#C5A059" />
               </g>
             </svg>
           </div>
 
-          <p className="dresscode-note font-serif">
+          <p className="dresscode-note">
             Con mucho cariño, les pedimos tonos pasteles, marfil y elegancia tradicional.
           </p>
         </div>
 
         {/* Bottom Garland */}
-        <div className="garland-wrap" style={{ marginTop: '2.5rem' }}>
-          <BotanicalGarland />
+        <div className="garland-container" style={{ marginTop: '2.5rem' }}>
+          <BotanicalWatercolorGarland />
         </div>
 
         {/* ====================================================================
             6. RSVP CONFIRMATION FORM
             ==================================================================== */}
-        <div className="editorial-rsvp-box">
-          <span className="rsvp-badge">CONFIRMACIÓN</span>
-          <h3 className="rsvp-title font-serif">R. S. V. P.</h3>
-          <p className="rsvp-subtitle font-serif">Favor de confirmar antes del 15 de Enero de 2027</p>
+        <div className="vintage-card rsvp-card">
+          <span className="rsvp-eyebrow">CONFIRMACIÓN</span>
+          <h3 className="rsvp-main-title">R. S. V. P.</h3>
+          <p className="rsvp-deadline">Favor de confirmar antes del 15 de Enero de 2027</p>
 
           {!rsvpSubmitted ? (
-            <form className="editorial-rsvp-form" onSubmit={handleRsvpSubmit}>
+            <form className="vintage-rsvp-form" onSubmit={handleRsvpSubmit}>
               <input
                 type="text"
                 required
                 placeholder="Nombre completo"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="editorial-input"
+                className="vintage-input"
               />
 
-              <div className="editorial-toggle-group">
+              <div className="vintage-toggle-group">
                 <button
                   type="button"
-                  className={`editorial-toggle-btn ${attending === 'yes' ? 'is-active' : ''}`}
+                  className={`vintage-toggle-btn ${attending === 'yes' ? 'is-active' : ''}`}
                   onClick={() => setAttending('yes')}
                 >
                   Sí, asistiré
                 </button>
                 <button
                   type="button"
-                  className={`editorial-toggle-btn ${attending === 'no' ? 'is-active' : ''}`}
+                  className={`vintage-toggle-btn ${attending === 'no' ? 'is-active' : ''}`}
                   onClick={() => setAttending('no')}
                 >
                   No podré asistir
@@ -414,11 +511,11 @@ export function InvitationPage({ onReplayEnvelope }) {
               </div>
 
               {attending === 'yes' && (
-                <div className="editorial-form-row">
+                <div className="vintage-form-row">
                   <select
                     value={guestsCount}
                     onChange={(e) => setGuestsCount(e.target.value)}
-                    className="editorial-select"
+                    className="vintage-select"
                   >
                     <option value="1">1 Invitado</option>
                     <option value="2">2 Invitados</option>
@@ -429,7 +526,7 @@ export function InvitationPage({ onReplayEnvelope }) {
                   <select
                     value={dietary}
                     onChange={(e) => setDietary(e.target.value)}
-                    className="editorial-select"
+                    className="vintage-select"
                   >
                     <option value="Vegetarian">Menú Vegetariano</option>
                     <option value="Jain">Menú Jain</option>
@@ -442,24 +539,24 @@ export function InvitationPage({ onReplayEnvelope }) {
                 placeholder="Mensaje o bendición para los novios..."
                 value={blessingNote}
                 onChange={(e) => setBlessingNote(e.target.value)}
-                className="editorial-textarea"
+                className="vintage-textarea"
               />
 
-              <button type="submit" className="wine-submit-btn">
+              <button type="submit" className="vintage-submit-btn">
                 Confirmar Asistencia
               </button>
             </form>
           ) : (
-            <div className="rsvp-success-message">
-              <p className="font-serif success-title">¡Muchas Gracias, {fullName}!</p>
-              <p className="success-body">
+            <div className="rsvp-success-box">
+              <p className="success-greeting">¡Muchas Gracias, {fullName}!</p>
+              <p className="success-message">
                 {attending === 'yes'
                   ? `Hemos registrado con mucha alegría tu asistencia (${guestsCount} invitados, ${dietary}).`
                   : 'Agradecemos de corazón tus cálidos deseos y bendiciones.'}
               </p>
               <button
                 type="button"
-                className="wine-outline-btn"
+                className="vintage-outline-btn"
                 onClick={() => setRsvpSubmitted(false)}
               >
                 Modificar respuesta
@@ -469,13 +566,13 @@ export function InvitationPage({ onReplayEnvelope }) {
         </div>
 
         {/* Footer Monogram & Replay Button */}
-        <footer className="editorial-footer">
-          <div className="editorial-monogram font-serif">
-            <span>V</span> &amp; <span>G</span>
+        <footer className="vintage-footer">
+          <div className="vintage-monogram">
+            <span>V</span> <span className="monogram-amp">&amp;</span> <span>G</span>
           </div>
-          <p className="footer-date font-serif">14 de Febrero de 2027 &bull; Bengaluru</p>
+          <p className="footer-date-text">14 de Febrero de 2027 &bull; Bengaluru</p>
           <div className="footer-actions">
-            <button type="button" className="wine-outline-btn" onClick={onReplayEnvelope}>
+            <button type="button" className="vintage-outline-btn" onClick={onReplayEnvelope}>
               Ver sobre digital nuevamente
             </button>
           </div>
