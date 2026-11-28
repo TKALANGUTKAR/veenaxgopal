@@ -313,14 +313,15 @@
   border-radius: 1px;
 }
 
-/* Pure Black and White Romantic Photo with Vintage Contrast */
+/* Full Colour Couple Photograph with Torn Paper Collage Frame */
 .vintage-bw-photo {
   width: 100%;
   height: auto;
   display: block;
   object-fit: cover;
   aspect-ratio: 3 / 4;
-  filter: grayscale(100%) contrast(108%) brightness(98%);
+  border-radius: 2px;
+  filter: contrast(104%) saturate(106%) brightness(101%);
 }
 
 .photo-caption {

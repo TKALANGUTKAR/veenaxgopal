@@ -16,15 +16,61 @@ import '../styles/invitation.css';
 // Wedding date target: Sunday, February 14, 2027
 const WEDDING_DATE = new Date('2027-02-14T10:30:00+05:30').getTime();
 
-// Exact Itinerary Milestones
+// Traditional Indian Wedding Itinerary Milestones
 const ITINERARY_STEPS = [
   {
-    time: '10:30',
-    title: 'CEREMONIA',
-    subtitle: 'Muhurtham Vows',
+    time: '10:00 AM',
+    title: 'HALDI CEREMONY',
+    subtitle: 'Auspicious Turmeric Rituals & Blessings',
     side: 'right',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
+        {/* Haldi Kalash / Turmeric Bowl with Marigold */}
+        <path d="M10 28 C10 20, 14 16, 20 16 C26 16, 30 20, 30 28" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M8 28 L32 28" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="20" cy="12" r="3.5" fill="#C5A059" />
+        <path d="M14 10 C17 7, 23 7, 26 10" stroke="#801B20" strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    time: '04:00 PM',
+    title: 'MEHENDI CELEBRATION',
+    subtitle: 'Henna Art, Folk Music & High Tea',
+    side: 'left',
+    icon: (
+      <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
+        {/* Henna Hand / Paisley Mandala Motif */}
+        <path d="M14 30 C12 24, 12 18, 14 12 C16 10, 18 10, 19 14 L20 18 L21 14 C22 10, 24 10, 26 12 C28 18, 28 24, 26 30" stroke="#801B20" strokeWidth="1.6" strokeLinecap="round" />
+        <circle cx="20" cy="24" r="2.5" fill="#801B20" />
+        <path d="M16 28 C18 31, 22 31, 24 28" stroke="#801B20" strokeWidth="1.4" />
+      </svg>
+    ),
+  },
+  {
+    time: '07:30 PM',
+    title: 'SANGEET NIGHT',
+    subtitle: 'Musical Extravaganza, Dance & Cocktails',
+    side: 'right',
+    icon: (
+      <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
+        {/* Dholak / Indian Drum & Musical Notes */}
+        <ellipse cx="20" cy="20" rx="12" ry="7" transform="rotate(-25 20 20)" stroke="#801B20" strokeWidth="1.8" />
+        <path d="M10 16 L22 30" stroke="#801B20" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M18 10 L30 24" stroke="#801B20" strokeWidth="1.4" strokeLinecap="round" />
+        <circle cx="29" cy="9" r="1.8" fill="#801B20" />
+        <path d="M29 9 L29 4 L34 6" stroke="#801B20" strokeWidth="1.2" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    time: '10:30 AM',
+    title: 'MUHURTHAM',
+    subtitle: 'Sacred Vedic Vows & Pheras',
+    side: 'left',
+    icon: (
+      <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
+        {/* Mandapam / Sacred Altar with Arch */}
         <path d="M8 32 L8 16 L20 8 L32 16 L32 32" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M4 32 L36 32" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
         <path d="M14 32 L14 20 L26 20 L26 32" stroke="#801B20" strokeWidth="1.6" />
@@ -33,69 +79,16 @@ const ITINERARY_STEPS = [
     ),
   },
   {
-    time: '13:00',
-    title: 'RECEPCIÓN',
-    subtitle: 'Welcome & Feasts',
-    side: 'left',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
-        <path d="M8 32 C8 18, 14 12, 20 12 C26 12, 32 18, 32 32" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M6 32 L34 32" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
-        <circle cx="20" cy="8" r="2" fill="#801B20" />
-        <path d="M12 20 C16 18, 24 18, 28 20" stroke="#801B20" strokeWidth="1.2" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    time: '14:30',
-    title: 'BRINDIS',
-    subtitle: 'Champagne Toasts',
+    time: '07:00 PM',
+    title: 'GRAND RECEPTION',
+    subtitle: 'Gourmet Feast, Toasts & Celebrations',
     side: 'right',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
+        {/* Toasting Champagne & Grand Chandelier */}
         <path d="M14 10 L19 20 L19 28 M16 28 L22 28" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
         <path d="M26 10 L21 20 L21 28 M18 28 L24 28" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
         <circle cx="20" cy="14" r="1.5" fill="#801B20" />
-      </svg>
-    ),
-  },
-  {
-    time: '15:30',
-    title: 'BANQUETE',
-    subtitle: 'Royal Sadya Feast',
-    side: 'left',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
-        <path d="M8 26 C8 26, 12 16, 20 16 C28 16, 32 26, 32 26" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M6 26 L34 26" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
-        <circle cx="20" cy="13" r="2" fill="#801B20" />
-      </svg>
-    ),
-  },
-  {
-    time: '18:30',
-    title: 'FIESTA',
-    subtitle: 'Music & Celebration',
-    side: 'right',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
-        <path d="M16 28 C16 28, 12 18, 20 12 C28 18, 24 28, 24 28" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M12 32 L28 32" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M20 12 L20 6" stroke="#801B20" strokeWidth="1.6" />
-        <circle cx="20" cy="6" r="2" fill="#801B20" />
-        <path d="M10 18 L6 16 M30 18 L34 16" stroke="#801B20" strokeWidth="1.4" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    time: '22:00',
-    title: 'FIN',
-    subtitle: 'Farewell Blessing',
-    side: 'left',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" className="step-svg-icon">
-        <circle cx="20" cy="20" r="12" stroke="#801B20" strokeWidth="1.8" />
-        <path d="M20 13 L20 20 L24 24" stroke="#801B20" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -245,9 +238,9 @@ export function InvitationPage({ onReplayEnvelope }) {
         <div className="wine-header-inner">
           <p className="sacred-heading">॥ श्री गणेशाय नमः ॥</p>
 
-          {/* Heading - NOS CASAMOS / WEDDING ANNOUNCEMENT */}
+          {/* Heading - SHUBH VIVAH / WEDDING CELEBRATIONS */}
           <div className="heading-eyebrow">
-            <span>NOS CASAMOS</span>
+            <span>SHUBH VIVAH &bull; WE ARE GETTING MARRIED</span>
           </div>
 
           {/* Large Burgundy / Gold Calligraphy Names */}
@@ -257,9 +250,9 @@ export function InvitationPage({ onReplayEnvelope }) {
 
           {/* Date Badge: Uppercase serif with generous letter spacing */}
           <div className="vintage-date-row">
-            <span className="date-month">FEBRERO</span>
+            <span className="date-month">FEBRUARY</span>
             <div className="date-center">
-              <span className="date-day-text">DOMINGO</span>
+              <span className="date-day-text">SUNDAY</span>
               <span className="date-number">14</span>
               <span className="date-year">2027</span>
             </div>
@@ -272,18 +265,18 @@ export function InvitationPage({ onReplayEnvelope }) {
             <span className="divider-line" />
           </div>
 
-          {/* Countdown Section (FALTAN) in 4 Columns */}
+          {/* Countdown Section in 4 Columns */}
           <div className="vintage-countdown-box">
-            <span className="countdown-eyebrow">FALTAN</span>
+            <span className="countdown-eyebrow">COUNTDOWN TO CELEBRATION</span>
             <div className="countdown-grid">
               <div className="countdown-col">
                 <span className="countdown-value">{padTwo(countdown.days)}</span>
-                <span className="countdown-tag">DÍAS</span>
+                <span className="countdown-tag">DAYS</span>
               </div>
               <span className="countdown-separator">:</span>
               <div className="countdown-col">
                 <span className="countdown-value">{padTwo(countdown.hours)}</span>
-                <span className="countdown-tag">HORAS</span>
+                <span className="countdown-tag">HOURS</span>
               </div>
               <span className="countdown-separator">:</span>
               <div className="countdown-col">
@@ -293,7 +286,7 @@ export function InvitationPage({ onReplayEnvelope }) {
               <span className="countdown-separator">:</span>
               <div className="countdown-col">
                 <span className="countdown-value">{padTwo(countdown.seconds)}</span>
-                <span className="countdown-tag">SEG</span>
+                <span className="countdown-tag">SEC</span>
               </div>
             </div>
           </div>
@@ -346,10 +339,10 @@ export function InvitationPage({ onReplayEnvelope }) {
         {/* Romantic Editorial Message */}
         <div className="romantic-message-card">
           <p className="message-quote">
-            &ldquo;Dos corazones, un comienzo silencioso y una promesa para siempre.&rdquo;
+            &ldquo;Two souls, one sacred journey, and a lifetime of love and blessings.&rdquo;
           </p>
           <p className="message-sub">
-            Acompañados de nuestras familias, tenemos el honor de invitarte a celebrar nuestra boda.
+            Together with their families, Veena &amp; Gopal joyfully invite you to grace their auspicious wedding celebrations with your presence.
           </p>
         </div>
 
@@ -372,10 +365,10 @@ export function InvitationPage({ onReplayEnvelope }) {
             </svg>
           </div>
 
-          <span className="reception-time">10:30 hrs.</span>
-          <h2 className="reception-title">MUHURTHAM &amp; RECEPCIÓN</h2>
+          <span className="reception-time">Sunday &bull; 07:00 PM Onwards</span>
+          <h2 className="reception-title">GRAND WEDDING RECEPTION</h2>
           <p className="reception-venue">THE HERITAGE LAWN &bull; TAJ WEST END</p>
-          <p className="reception-city">Bengaluru, Karnataka</p>
+          <p className="reception-city">Race Course Road, Bengaluru, Karnataka</p>
 
           <a
             href="https://www.google.com/maps/search/?api=1&query=Taj+West+End+Bengaluru"
@@ -383,7 +376,7 @@ export function InvitationPage({ onReplayEnvelope }) {
             rel="noopener noreferrer"
             className="vintage-pill-btn"
           >
-            Ver ubicación
+            View Venue &bull; Google Maps
           </a>
         </div>
 
@@ -398,7 +391,7 @@ export function InvitationPage({ onReplayEnvelope }) {
             4. ITINERARIO DE ACTIVIDADES (Vertical Milestone Timeline)
             ==================================================================== */}
         <div className="itinerary-wrapper">
-          <h3 className="section-serif-heading">ITINERARIO DE ACTIVIDADES</h3>
+          <h3 className="section-serif-heading">WEDDING ITINERARY &amp; CEREMONIES</h3>
 
           <div className="vertical-milestone-tree">
             {/* Center vertical trunk */}
@@ -437,8 +430,8 @@ export function InvitationPage({ onReplayEnvelope }) {
             5. CÓDIGO DE VESTIMENTA (Attire Card)
             ==================================================================== */}
         <div className="vintage-card dresscode-card">
-          <h3 className="section-serif-heading">CÓDIGO DE VESTIMENTA</h3>
-          <p className="dresscode-type">Formal &bull; Pasteles y Sedas Tradicionales</p>
+          <h3 className="section-serif-heading">DRESS CODE</h3>
+          <p className="dresscode-type">Traditional Indian Silks &bull; Festive Ethnic Attire</p>
 
           {/* Minimalist Couple Silhouette Illustration */}
           <div className="dresscode-illustration">
@@ -458,7 +451,7 @@ export function InvitationPage({ onReplayEnvelope }) {
           </div>
 
           <p className="dresscode-note">
-            Con mucho cariño, les pedimos tonos pasteles, marfil y elegancia tradicional.
+            We kindly request your presence in elegant Indian ethnic wear, pastels, or traditional festive silks.
           </p>
         </div>
 
@@ -471,16 +464,16 @@ export function InvitationPage({ onReplayEnvelope }) {
             6. RSVP CONFIRMATION FORM
             ==================================================================== */}
         <div className="vintage-card rsvp-card">
-          <span className="rsvp-eyebrow">CONFIRMACIÓN</span>
+          <span className="rsvp-eyebrow">CELEBRATE WITH US</span>
           <h3 className="rsvp-main-title">R. S. V. P.</h3>
-          <p className="rsvp-deadline">Favor de confirmar antes del 15 de Enero de 2027</p>
+          <p className="rsvp-deadline">Please confirm your attendance by January 15, 2027</p>
 
           {!rsvpSubmitted ? (
             <form className="vintage-rsvp-form" onSubmit={handleRsvpSubmit}>
               <input
                 type="text"
                 required
-                placeholder="Nombre completo"
+                placeholder="Full Name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 className="vintage-input"
@@ -492,14 +485,14 @@ export function InvitationPage({ onReplayEnvelope }) {
                   className={`vintage-toggle-btn ${attending === 'yes' ? 'is-active' : ''}`}
                   onClick={() => setAttending('yes')}
                 >
-                  Sí, asistiré
+                  Yes, Attending
                 </button>
                 <button
                   type="button"
                   className={`vintage-toggle-btn ${attending === 'no' ? 'is-active' : ''}`}
                   onClick={() => setAttending('no')}
                 >
-                  No podré asistir
+                  Regretfully Decline
                 </button>
               </div>
 
@@ -510,10 +503,10 @@ export function InvitationPage({ onReplayEnvelope }) {
                     onChange={(e) => setGuestsCount(e.target.value)}
                     className="vintage-select"
                   >
-                    <option value="1">1 Invitado</option>
-                    <option value="2">2 Invitados</option>
-                    <option value="3">3 Invitados</option>
-                    <option value="4">4 Invitados</option>
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
                   </select>
 
                   <select
@@ -521,38 +514,38 @@ export function InvitationPage({ onReplayEnvelope }) {
                     onChange={(e) => setDietary(e.target.value)}
                     className="vintage-select"
                   >
-                    <option value="Vegetarian">Menú Vegetariano</option>
-                    <option value="Jain">Menú Jain</option>
-                    <option value="Traditional">Menú Tradicional</option>
+                    <option value="Vegetarian">Pure Vegetarian</option>
+                    <option value="Jain">Jain Menu</option>
+                    <option value="Traditional">Traditional South Indian Sadya</option>
                   </select>
                 </div>
               )}
 
               <textarea
-                placeholder="Mensaje o bendición para los novios..."
+                placeholder="Warm blessings or note for the couple..."
                 value={blessingNote}
                 onChange={(e) => setBlessingNote(e.target.value)}
                 className="vintage-textarea"
               />
 
               <button type="submit" className="vintage-submit-btn">
-                Confirmar Asistencia
+                Confirm Attendance
               </button>
             </form>
           ) : (
             <div className="rsvp-success-box">
-              <p className="success-greeting">¡Muchas Gracias, {fullName}!</p>
+              <p className="success-greeting">Thank You, {fullName}!</p>
               <p className="success-message">
                 {attending === 'yes'
-                  ? `Hemos registrado con mucha alegría tu asistencia (${guestsCount} invitados, ${dietary}).`
-                  : 'Agradecemos de corazón tus cálidos deseos y bendiciones.'}
+                  ? `Your presence has been joyfully recorded (${guestsCount} guests, ${dietary}). We look forward to celebrating with you!`
+                  : 'Thank you for your warm wishes and blessings for our new beginning.'}
               </p>
               <button
                 type="button"
                 className="vintage-outline-btn"
                 onClick={() => setRsvpSubmitted(false)}
               >
-                Modificar respuesta
+                Change Response
               </button>
             </div>
           )}
@@ -563,10 +556,10 @@ export function InvitationPage({ onReplayEnvelope }) {
           <div className="vintage-monogram">
             <span>V</span> <span className="monogram-amp">&amp;</span> <span>G</span>
           </div>
-          <p className="footer-date-text">14 de Febrero de 2027 &bull; Bengaluru</p>
+          <p className="footer-date-text">February 14, 2027 &bull; Bengaluru, India</p>
           <div className="footer-actions">
             <button type="button" className="vintage-outline-btn" onClick={onReplayEnvelope}>
-              Ver sobre digital nuevamente
+              View Digital Envelope Again
             </button>
           </div>
         </footer>
