@@ -43,7 +43,7 @@
 }
 
 html {
-  background-color: #1A0508;
+  background-color: #120204;
   color: var(--text-dark);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -52,7 +52,31 @@ html {
 }
 
 body {
-  background: radial-gradient(circle at 50% 20%, #2D0A0F 0%, #170406 60%, #0A0203 100%);
+  /* Royal Velvet Wine & Gold Damask Tapestry Background for Desktop */
+  background-color: #120204;
+  background-image:
+    /* Top ambient golden aura radiating behind the top wine card */
+    radial-gradient(circle at 50% 12%, rgba(223, 191, 122, 0.16) 0%, rgba(135, 46, 64, 0.12) 28%, transparent 60%),
+    /* Side ambient vignettes */
+    radial-gradient(ellipse at 15% 45%, rgba(68, 19, 28, 0.5) 0%, transparent 65%),
+    radial-gradient(ellipse at 85% 45%, rgba(68, 19, 28, 0.5) 0%, transparent 65%),
+    /* Royal geometric damask / gold starburst lattice pattern */
+    radial-gradient(circle at 25px 25px, rgba(223, 191, 122, 0.045) 2px, transparent 2px),
+    radial-gradient(circle at 75px 75px, rgba(223, 191, 122, 0.045) 2px, transparent 2px),
+    linear-gradient(45deg, rgba(223, 191, 122, 0.015) 25%, transparent 25%, transparent 75%, rgba(223, 191, 122, 0.015) 75%),
+    linear-gradient(-45deg, rgba(223, 191, 122, 0.015) 25%, transparent 25%, transparent 75%, rgba(223, 191, 122, 0.015) 75%),
+    /* Deep rich burgundy base gradient */
+    radial-gradient(circle at 50% 35%, #25060A 0%, #170306 50%, #0A0102 100%);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100px 100px,
+    100px 100px,
+    50px 50px,
+    50px 50px,
+    100% 100%;
+  background-attachment: fixed;
   color: var(--text-dark);
   min-height: 100vh;
   overflow-x: hidden;
@@ -73,7 +97,7 @@ body.envelope-locked {
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.18;
+  opacity: 0.15;
   mix-blend-mode: overlay;
   background-image:
     repeating-linear-gradient(
@@ -103,10 +127,10 @@ body.envelope-locked {
   gap: 0.55rem;
   padding: 0.5rem 0.95rem;
   border-radius: 999px;
-  border: 1px solid rgba(223, 191, 122, 0.35);
-  background: rgba(45, 10, 15, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(223, 191, 122, 0.4);
+  background: rgba(35, 6, 10, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: #FFF2B2;
   font-family: var(--font-sans);
   font-size: 0.68rem;
@@ -114,15 +138,15 @@ body.envelope-locked {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(223, 191, 122, 0.15);
   transition: all 400ms var(--ease-luxury);
 }
 
 .audio-toggle:hover {
   border-color: var(--gold-light);
-  background: rgba(65, 15, 22, 0.95);
+  background: rgba(55, 10, 16, 0.96);
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65), 0 0 20px rgba(223, 191, 122, 0.3);
 }
 
 .audio-bars {
